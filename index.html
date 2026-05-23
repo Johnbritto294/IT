@@ -1,0 +1,2880 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stackly | Premium IT Solutions & Tech Innovation</title>
+  <meta name="description" content="Stackly delivers cutting-edge IT solutions, cybersecurity, cloud computing, and AI-driven automation to help businesses scale.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            themePrimary: 'var(--theme-primary)',
+            themeSecondary: 'var(--theme-secondary)',
+            themeAccent: 'var(--theme-accent)',
+            themeBg: 'var(--theme-bg)',
+            themeCard: 'var(--theme-card)',
+            themeText: 'var(--theme-text)',
+            themeTextMuted: 'var(--theme-text-muted)',
+            themeBorder: 'var(--theme-border)',
+            themeHover: 'var(--theme-hover)',
+          },
+          fontFamily: {
+            outfit: ['Outfit', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 2.5s ease-in-out infinite',
+            'spin-slow': 'spin 15s linear infinite',
+            'glitch': 'glitch 1s linear infinite',
+            'shine': 'shine 2s infinite',
+            'blob': 'blob 7s infinite',
+            'wiggle': 'wiggle 2s ease-in-out infinite',
+            'text-shimmer': 'textShimmer 2.5s ease-out infinite alternate',
+            'bounce-slow': 'bounceSlow 3s infinite',
+            'scan': 'scan 3s ease-in-out infinite',
+            'marquee': 'marquee 30s linear infinite',
+            'counter': 'counter 2s ease-out forwards',
+            'btn-glow': 'heroBtnGlow 2.2s ease-in-out infinite',
+            'btn-float': 'heroBtnFloat 3s ease-in-out infinite',
+            'border-spin': 'heroBorderSpin 4s linear infinite',
+            'icon-nudge': 'heroIconNudge 1.2s ease-in-out infinite',
+          },
+          keyframes: {
+            blob: {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+              '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+              '100%': { transform: 'translate(0px, 0px) scale(1)' }
+            },
+            wiggle: {
+              '0%, 100%': { transform: 'rotate(-3deg)' },
+              '50%': { transform: 'rotate(3deg)' },
+            },
+            textShimmer: {
+              '0%': { backgroundPosition: '0% 50%' },
+              '100%': { backgroundPosition: '100% 50%' }
+            },
+            bounceSlow: {
+              '0%, 100%': { transform: 'translateY(-5%)', animationTimingFunction: 'cubic-bezier(0.8, 0, 1, 1)' },
+              '50%': { transform: 'translateY(0)', animationTimingFunction: 'cubic-bezier(0, 0, 0.2, 1)' }
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.6', boxShadow: '0 0 12px var(--theme-secondary)' },
+              '50%': { opacity: '1', boxShadow: '0 0 25px var(--theme-accent)' },
+            },
+            glitch: {
+              '0%': { transform: 'translate(0)' },
+              '20%': { transform: 'translate(-2px, 2px)' },
+              '40%': { transform: 'translate(-2px, -2px)' },
+              '60%': { transform: 'translate(2px, 2px)' },
+              '80%': { transform: 'translate(2px, -2px)' },
+              '100%': { transform: 'translate(0)' },
+            },
+            shine: {
+              '100%': { left: '125%' }
+            },
+            scan: {
+              '0%, 100%': { top: '0%', opacity: '0' },
+              '10%, 90%': { opacity: '1' },
+              '50%': { top: '100%', opacity: '1' }
+            },
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' }
+            },
+            heroBtnGlow: {
+              '0%, 100%': { boxShadow: '0 0 12px rgba(255,200,59,0.35), 0 4px 14px rgba(0,0,0,0.2)' },
+              '50%': { boxShadow: '0 0 28px rgba(255,200,59,0.65), 0 0 40px rgba(0,200,151,0.25), 0 6px 20px rgba(0,0,0,0.25)' }
+            },
+            heroBtnFloat: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-3px)' }
+            },
+            heroBorderSpin: {
+              '0%': { transform: 'rotate(0deg)' },
+              '100%': { transform: 'rotate(360deg)' }
+            },
+            heroIconNudge: {
+              '0%, 100%': { transform: 'translateX(0)' },
+              '50%': { transform: 'translateX(4px)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style type="text/css">
+    /* Core CSS Variables for Themes */
+    :root {
+      --theme-primary: #0A2540;
+      --theme-secondary: #00C897;
+      --theme-accent: #FFC83B;
+      --theme-bg: #0B0F19;
+      --theme-card: rgba(255, 255, 255, 0.03);
+      --theme-text: #E6EDF3;
+      --theme-text-muted: #8B949E;
+      --theme-border: rgba(255, 255, 255, 0.08);
+      --theme-hover: rgba(255, 255, 255, 0.05);
+    }
+    
+    /* Light Mode Overrides */
+    .light {
+      --theme-primary: #e8eef5;
+      --theme-secondary: #00875A;
+      --theme-accent: #D97706;
+      --theme-bg: #F3F6FA;
+      --theme-card: rgba(255, 255, 255, 0.92);
+      --theme-text: #111827;
+      --theme-text-muted: #4B5563;
+      --theme-border: rgba(0, 0, 0, 0.1);
+      --theme-hover: rgba(0, 0, 0, 0.05);
+      color-scheme: light;
+    }
+
+    /*
+     * Light mode readability: many headings use text-white (for dark UI).
+     * Remap to theme text on bright glassmorphic background.
+     */
+    html.light .text-white {
+      color: var(--theme-text) !important;
+    }
+    html.light .text-white\/50 {
+      color: var(--theme-text-muted) !important;
+      opacity: 0.75 !important;
+    }
+    html.light .hover\:text-white:hover {
+      color: var(--theme-secondary) !important;
+    }
+
+    /* Keep white text on always-dark surfaces */
+    html.light #error-404-container .text-white {
+      color: #ffffff !important;
+    }
+    html.light #error-404-container .text-white\/50 {
+      color: rgba(255, 255, 255, 0.5) !important;
+    }
+
+    /* Avatar initials on gradient circles */
+    html.light .bg-gradient-to-tr.text-white,
+    html.light .bg-gradient-to-tr > .text-white {
+      color: #ffffff !important;
+    }
+
+    /* Form fields & search in control center */
+    html.light input.text-white,
+    html.light textarea.text-white,
+    html.light select.text-white,
+    html.light #navigator-search {
+      color: var(--theme-text) !important;
+      background-color: var(--theme-card) !important;
+    }
+    html.light input::placeholder,
+    html.light textarea::placeholder {
+      color: var(--theme-text-muted);
+      opacity: 0.85;
+    }
+    html.light select option {
+      color: var(--theme-text);
+      background-color: var(--theme-bg);
+    }
+
+    /* Glass panels — subtle depth on light bg */
+    html.light .bg-themeCard,
+    html.light .bg-themeCard\/80 {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    }
+    html.light #theme-hub-drawer {
+      background-color: rgba(255, 255, 255, 0.97) !important;
+    }
+    html.light #login-modal > div {
+      background-color: rgba(255, 255, 255, 0.98) !important;
+    }
+
+    /* Logo: dark variant for dark UI, light variant for bright mode */
+    .brand-logo-img--light {
+      display: none;
+    }
+    html.light .brand-logo-img--dark {
+      display: none !important;
+    }
+    html.light .brand-logo-img--light {
+      display: block !important;
+    }
+    html.light #header-section {
+      background-color: rgba(255, 255, 255, 0.92) !important;
+      border-bottom-color: var(--theme-border);
+    }
+    html.light #footer-section .brand-logo-card {
+      background: var(--theme-card);
+      border-color: var(--theme-border);
+    }
+    
+    html {
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      background-color: var(--theme-bg);
+      color: var(--theme-text);
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      overflow-x: hidden;
+      width: 100%;
+      max-width: 100vw;
+    }
+    img, video, picture {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    /* Elegant Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--theme-bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--theme-secondary);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--theme-accent);
+    }
+    
+    /* Glowing card outline on jump highlight */
+    .section-focus-glow {
+      animation: sectionFlash 2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+    
+    @keyframes sectionFlash {
+      0% {
+        outline: 4px solid var(--theme-accent);
+        box-shadow: 0 0 40px var(--theme-accent);
+      }
+      100% {
+        outline: 4px solid transparent;
+        box-shadow: 0 0 0px transparent;
+      }
+    }
+    
+    /* CRT Glitch style for 404 page */
+    .crt::after {
+      content: " ";
+      display: block;
+      position: absolute;
+      top: 0; left: 0; bottom: 0; right: 0;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+      z-index: 99;
+      background-size: 100% 2px, 3px 100%;
+      pointer-events: none;
+    }
+    
+    /* Smooth 3D tilt transition */
+    .tilt-element {
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+    }
+    
+    /* Shimmer effect for buttons */
+    .shimmer-btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .shimmer-btn::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -50%;
+      width: 30%; height: 100%;
+      background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.25), transparent);
+      transform: skewX(-25deg);
+      transition: 0.75s;
+    }
+    .shimmer-btn:hover::after {
+      left: 125%;
+    }
+
+    /* Hero button animations */
+    .hero-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+    .hero-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .hero-btn:active {
+      transform: scale(0.96) !important;
+    }
+    .hero-btn-primary {
+      animation: heroBtnGlow 2.2s ease-in-out infinite;
+    }
+    .hero-btn-primary:hover {
+      animation: none;
+      box-shadow: 0 0 32px rgba(255,200,59,0.7), 0 0 48px rgba(0,200,151,0.3);
+      transform: translateY(-4px) scale(1.03);
+    }
+    .hero-btn-primary .hero-btn-icon {
+      animation: heroIconNudge 1.2s ease-in-out infinite;
+    }
+    .hero-btn-primary:hover .hero-btn-icon {
+      animation: none;
+      transform: translateX(6px);
+    }
+    .hero-btn-secondary {
+      background: transparent;
+    }
+    .hero-btn-secondary .hero-btn-border-glow {
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      background: conic-gradient(from 0deg, var(--theme-secondary), var(--theme-accent), var(--theme-secondary));
+      z-index: -2;
+      animation: heroBorderSpin 4s linear infinite;
+      opacity: 0.55;
+      transition: opacity 0.35s ease;
+    }
+    .hero-btn-secondary .hero-btn-inner {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--theme-bg);
+      padding: inherit;
+      transition: background-color 0.35s ease;
+    }
+    .hero-btn-secondary:hover .hero-btn-border-glow {
+      opacity: 1;
+    }
+    .hero-btn-secondary:hover .hero-btn-inner {
+      background: rgba(0, 200, 151, 0.08);
+    }
+    .hero-btn-secondary:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 0 24px rgba(0, 200, 151, 0.25);
+    }
+    .hero-btn-ghost {
+      border: 1px dashed var(--theme-border);
+      animation: heroBtnFloat 3s ease-in-out infinite;
+    }
+    .hero-btn-ghost:hover {
+      animation: none;
+      border-color: var(--theme-accent);
+      background: rgba(255, 200, 59, 0.08);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 0 20px rgba(255, 200, 59, 0.2);
+    }
+    .hero-btn-ghost:hover .hero-btn-icon {
+      transform: rotate(12deg) scale(1.1);
+    }
+    .hero-btn .hero-btn-ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      background: rgba(255, 255, 255, 0.45);
+      animation: heroRipple 0.65s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes heroBtnGlow {
+      0%, 100% { box-shadow: 0 0 12px rgba(255,200,59,0.35), 0 4px 14px rgba(0,0,0,0.2); }
+      50% { box-shadow: 0 0 28px rgba(255,200,59,0.65), 0 0 40px rgba(0,200,151,0.25), 0 6px 20px rgba(0,0,0,0.25); }
+    }
+    @keyframes heroBtnFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes heroBorderSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes heroIconNudge {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(4px); }
+    }
+    @keyframes heroRipple {
+      to { transform: scale(4); opacity: 0; }
+    }
+    .hero-feature-card {
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hero-feature-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--theme-secondary);
+      box-shadow: 0 12px 32px rgba(0, 200, 151, 0.15);
+    }
+    .hero-feature-card:hover img {
+      transform: scale(1.08);
+    }
+
+    /* Hero visual — flush with badge row on desktop */
+    @media (min-width: 1024px) {
+      #hero-right-container {
+        margin-top: -2.75rem;
+      }
+    }
+    @media (min-width: 1280px) {
+      #hero-right-container {
+        margin-top: -3.25rem;
+      }
+    }
+
+    /* Mobile navigation drawer */
+    #mobile-nav-backdrop {
+      -webkit-tap-highlight-color: transparent;
+    }
+    #mobile-nav {
+      -webkit-overflow-scrolling: touch;
+    }
+    #mobile-nav .mobile-nav-link {
+      display: block;
+      padding: 0.75rem 1rem;
+      border-radius: 0.75rem;
+      color: var(--theme-text);
+      font-weight: 500;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    #mobile-nav .mobile-nav-link:hover,
+    #mobile-nav .mobile-nav-link:focus {
+      background-color: var(--theme-hover);
+      color: var(--theme-secondary);
+    }
+    body.mobile-menu-open {
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    /* Mobile responsive layout */
+    @media (max-width: 1023px) {
+      .max-w-7xl {
+        padding-left: max(1rem, env(safe-area-inset-left, 0px));
+        padding-right: max(1rem, env(safe-area-inset-right, 0px));
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      section {
+        overflow-x: clip;
+      }
+      section h1,
+      section h2,
+      section h3,
+      section h4,
+      section p,
+      section a,
+      section label,
+      section span {
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+      }
+      [data-scroll],
+      [data-scroll-item],
+      .grid > * {
+        min-width: 0;
+      }
+      #hero-ctas {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      #hero-ctas .hero-btn {
+        width: 100%;
+        justify-content: center;
+      }
+      #hero-ctas .hero-btn-secondary .hero-btn-inner {
+        justify-content: center;
+        width: 100%;
+      }
+      #hero-stats {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+      #hero-title {
+        font-size: clamp(1.75rem, 8vw, 2.5rem);
+      }
+      #hero-desc,
+      #hero-desc-secondary {
+        font-size: 0.95rem;
+      }
+      .hero-visual-inner {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      #contact-section h2 {
+        font-size: clamp(1.5rem, 6.5vw, 2rem);
+        line-height: 1.25;
+      }
+      #contact-section .flex.items-center.gap-4 {
+        align-items: flex-start;
+      }
+      #contact-section .flex.items-center.gap-4 > div:last-child {
+        min-width: 0;
+        flex: 1;
+      }
+    }
+
+    @media (max-width: 639px) {
+      #hero-features {
+        grid-template-columns: 1fr;
+      }
+      #hero-trust .flex {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      #hero-right-container {
+        margin-top: 0 !important;
+      }
+    }
+
+    /* Marquee for tech stack logos */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+    }
+
+    /* Counter animation */
+    .counter-value {
+      display: inline-block;
+    }
+
+    /* Testimonial slider */
+    .testimonial-slider {
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    .testimonial-slide {
+      scroll-snap-align: start;
+      flex-shrink: 0;
+    }
+
+    /* Pricing toggle */
+    .pricing-toggle-active {
+      background-color: var(--theme-secondary) !important;
+      color: var(--theme-bg) !important;
+    }
+
+    /* FAQ accordion smooth height */
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+    }
+    .faq-answer.open {
+      max-height: 300px;
+      padding-top: 0.75rem;
+    }
+
+    /* Pricing card popular badge */
+    .popular-badge::before {
+      content: '';
+      position: absolute;
+      top: -2px; left: -2px; right: -2px; bottom: -2px;
+      background: linear-gradient(135deg, var(--theme-secondary), var(--theme-accent), var(--theme-secondary));
+      border-radius: 1.25rem;
+      z-index: -1;
+      animation: borderGlow 3s linear infinite;
+      background-size: 200% 200%;
+    }
+    @keyframes borderGlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body class="font-inter">
+
+  <!-- Loader -->
+  <div id="loader" class="fixed inset-0 bg-themeBg z-[9999] flex flex-col justify-center items-center transition-all duration-700 ease-out">
+    <div class="relative w-28 h-28 flex items-center justify-center">
+      <div class="absolute inset-0 rounded-full border-4 border-t-themeSecondary border-r-transparent border-b-transparent border-l-transparent animate-spin"></div>
+      <div class="absolute inset-2 rounded-full border-4 border-b-themeAccent border-t-transparent border-r-transparent border-l-transparent animate-spin-slow"></div>
+      <div class="absolute inset-4 rounded-full border-4 border-l-themeSecondary border-r-transparent border-b-transparent border-t-transparent animate-spin"></div>
+      
+      <!-- Pulsing user logo in loader -->
+      <span class="brand-logo inline-flex items-center">
+        <img src="stacklylogo.webp" alt="Stackly Logo" class="brand-logo-img brand-logo-img--dark w-14 h-14 object-contain animate-pulse">
+        <img src="stacklylogo-light.webp" alt="Stackly Logo" class="brand-logo-img brand-logo-img--light w-14 h-14 object-contain animate-pulse">
+      </span>
+    </div>
+    <div class="mt-6 font-outfit text-sm tracking-[0.3em] text-themeSecondary font-semibold uppercase animate-pulse">
+      Stackly Mainframe Loading
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <header id="header-section" class="sticky top-0 w-full z-50 transition-all duration-300 bg-themePrimary/70 backdrop-blur-md border-b border-themeBorder">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      
+      <!-- Brand Logo (reloads page) -->
+      <a href="#" id="header-logo-link" class="flex items-center group cursor-pointer" aria-label="Stackly home — reload page">
+        <span class="brand-logo inline-flex items-center">
+          <img src="stacklylogo.webp" alt="Stackly Logo" class="brand-logo-img brand-logo-img--dark h-16 md:h-20 w-auto object-contain transition-transform duration-500 group-hover:scale-110">
+          <img src="stacklylogo-light.webp" alt="Stackly Logo" class="brand-logo-img brand-logo-img--light h-16 md:h-20 w-auto object-contain transition-transform duration-500 group-hover:scale-110">
+        </span>
+      </a>
+
+      <!-- Desktop Nav Menu -->
+      <nav class="hidden lg:flex items-center gap-8">
+        <a href="#hero-section" class="text-themeText font-medium hover:text-themeSecondary transition-colors duration-300 relative py-1 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-themeSecondary hover:after:w-full after:transition-all after:duration-300">Home</a>
+        <a href="#about-section" class="text-themeText font-medium hover:text-themeSecondary transition-colors duration-300 relative py-1 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-themeSecondary hover:after:w-full after:transition-all after:duration-300">About</a>
+        <a href="#services-section" class="text-themeText font-medium hover:text-themeSecondary transition-colors duration-300 relative py-1 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-themeSecondary hover:after:w-full after:transition-all after:duration-300">Services</a>
+        <a href="#portfolio-section" class="text-themeText font-medium hover:text-themeSecondary transition-colors duration-300 relative py-1 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-themeSecondary hover:after:w-full after:transition-all after:duration-300">Portfolio</a>
+        <a href="#pricing-section" class="text-themeText font-medium hover:text-themeSecondary transition-colors duration-300 relative py-1 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-themeSecondary hover:after:w-full after:transition-all after:duration-300">Pricing</a>
+        <a href="#blog-section" class="text-themeText font-medium hover:text-themeSecondary transition-colors duration-300 relative py-1 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-themeSecondary hover:after:w-full after:transition-all after:duration-300">Blog</a>
+        <a href="#contact-section" class="text-themeText font-medium hover:text-themeSecondary transition-colors duration-300 relative py-1 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-themeSecondary hover:after:w-full after:transition-all after:duration-300">Contact</a>
+        <a href="#login-modal" onclick="toggleLoginModal(true)" class="text-themeText font-medium border border-themeBorder px-4 py-1.5 rounded-full hover:bg-themeSecondary hover:text-themePrimary hover:border-themeSecondary transition-all duration-300">Login</a>
+      </nav>
+
+      <!-- Get Started Button -->
+      <div class="hidden lg:block">
+        <a href="#contact-section" class="bg-themeAccent hover:bg-white text-themePrimary hover:shadow-[0_0_20px_var(--theme-accent)] px-6 py-2.5 rounded-full font-semibold transition-all duration-300 transform hover:-translate-y-0.5 inline-block shimmer-btn">
+          Get Started
+        </a>
+      </div>
+
+      <!-- Hamburger Button (Mobile) -->
+      <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" class="lg:hidden relative z-[120] text-themeText text-2xl hover:text-themeSecondary focus:outline-none transition-colors p-2">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- Mobile menu backdrop (outside header so fixed positioning works) -->
+  <div id="mobile-nav-backdrop" class="fixed inset-0 z-[100] bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden" aria-hidden="true"></div>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside id="mobile-nav" class="fixed inset-y-0 right-0 z-[110] w-[min(88vw,20rem)] max-w-sm bg-themeBg border-l border-themeBorder shadow-2xl flex flex-col translate-x-full transition-transform duration-300 ease-out lg:hidden overflow-hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="flex items-center justify-between shrink-0 px-5 py-4 border-b border-themeBorder bg-themeBg">
+      <span class="brand-logo inline-flex items-center">
+        <img src="stacklylogo.webp" alt="Stackly Logo" class="brand-logo-img brand-logo-img--dark h-12 w-auto object-contain">
+        <img src="stacklylogo-light.webp" alt="Stackly Logo" class="brand-logo-img brand-logo-img--light h-12 w-auto object-contain">
+      </span>
+      <button id="mobile-menu-close" type="button" aria-label="Close menu" class="text-themeText hover:text-themeSecondary text-2xl p-2 -mr-2">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <nav class="flex-1 overflow-y-auto overscroll-contain px-4 py-5 flex flex-col gap-1">
+      <a href="#hero-section" class="mobile-nav-link text-base">Home</a>
+      <a href="#about-section" class="mobile-nav-link text-base">About</a>
+      <a href="#services-section" class="mobile-nav-link text-base">Services</a>
+      <a href="#portfolio-section" class="mobile-nav-link text-base">Portfolio</a>
+      <a href="#pricing-section" class="mobile-nav-link text-base">Pricing</a>
+      <a href="#blog-section" class="mobile-nav-link text-base">Blog</a>
+      <a href="#contact-section" class="mobile-nav-link text-base">Contact</a>
+      <a href="#login-modal" class="mobile-nav-link text-base" id="mobile-nav-login">Login</a>
+    </nav>
+    <div class="shrink-0 px-4 pb-6 pt-4 border-t border-themeBorder bg-themeBg flex flex-col gap-4">
+      <a href="#contact-section" class="mobile-nav-link w-full text-center !bg-themeAccent !text-themePrimary font-semibold py-3.5 rounded-xl hover:!bg-white transition-all duration-300">
+        Get Started
+      </a>
+      <div class="flex justify-center gap-5 text-themeTextMuted text-xl">
+        <a href="#" onclick="trigger404(event)" class="hover:text-themeSecondary p-2" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#" onclick="trigger404(event)" class="hover:text-themeSecondary p-2" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#" onclick="trigger404(event)" class="hover:text-themeSecondary p-2" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="#" onclick="trigger404(event)" class="hover:text-themeSecondary p-2" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================================= -->
+  <!-- HERO SECTION -->
+  <!-- ============================================= -->
+  <section id="hero-section" class="relative min-h-0 lg:min-h-[85vh] flex items-start pt-20 lg:pt-24 pb-16 overflow-hidden scroll-mt-28">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,200,151,0.05),transparent_60%)] pointer-events-none"></div>
+    <div class="absolute top-1/4 left-1/10 w-96 h-96 bg-themeSecondary/10 rounded-full blur-3xl pointer-events-none animate-blob"></div>
+    
+    <div class="max-w-7xl mx-auto px-6 w-full relative z-10 flex flex-col gap-10 lg:gap-12">
+
+      <!-- Top row: headline + hero image (top-aligned) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start content-start">
+      
+      <!-- Left Column (Headline & CTAs) -->
+      <div class="lg:col-span-7 flex flex-col gap-5 lg:gap-6 text-left" id="hero-left-content">
+        
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-themeSecondary/10 border border-themeSecondary/20 w-fit transition-all duration-500 scale-95 opacity-0" id="hero-badge">
+          <span class="w-2 h-2 rounded-full bg-[#00C897] animate-ping"></span>
+          <span class="font-outfit text-sm font-semibold tracking-wider text-[#00C897] uppercase drop-shadow-md">Welcome to Stackly</span>
+        </div>
+
+        <h1 class="font-outfit font-extrabold text-4xl md:text-5xl lg:text-6xl tracking-tight text-themeText leading-tight" id="hero-title">
+          Elevate Your Tech Presence With Stackly
+        </h1>
+
+        <p class="text-themeTextMuted text-lg max-w-xl leading-relaxed transition-all duration-1000 translate-y-8 opacity-0" id="hero-desc">
+          At Stackly, we deliver cutting-edge IT solutions, cybersecurity, cloud computing, and AI-driven automation to help businesses scale faster—with 24/7 monitoring, zero-trust security, and dedicated solution architects on every project.
+        </p>
+
+        <p class="text-themeTextMuted text-sm max-w-2xl leading-relaxed transition-all duration-1000 translate-y-8 opacity-0" id="hero-desc-secondary">
+          From startups to enterprise teams, we modernize infrastructure, harden defenses, and ship intelligent workflows that cut operational costs by up to 40%.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4 mt-2 transition-all duration-1000 translate-y-8 opacity-0" id="hero-ctas">
+          <a href="#contact-section" class="hero-btn hero-btn-primary shimmer-btn px-8 py-3.5 bg-themeAccent hover:bg-white text-themePrimary font-bold rounded-full">
+            <span class="hero-btn-text relative z-10">Contact Us Now</span>
+            <i class="fa-solid fa-arrow-right hero-btn-icon relative z-10 text-sm transition-transform duration-300"></i>
+          </a>
+          <a href="#services-section" class="hero-btn hero-btn-secondary p-[2px] text-themeText font-semibold rounded-full">
+            <span class="hero-btn-border-glow" aria-hidden="true"></span>
+            <span class="hero-btn-inner px-8 py-3.5 rounded-full">
+              <span class="hero-btn-text">Explore Services</span>
+              <i class="fa-solid fa-layer-group hero-btn-icon text-themeSecondary text-sm transition-transform duration-300"></i>
+            </span>
+          </a>
+          <a href="#portfolio-section" class="hero-btn hero-btn-ghost px-6 py-3.5 text-themeTextMuted hover:text-themeText font-semibold rounded-full">
+            <i class="fa-solid fa-play hero-btn-icon text-themeAccent text-sm transition-transform duration-300"></i>
+            <span class="hero-btn-text relative z-10">View Case Studies</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Right Column (3D Interactive Tilt Image) — top-aligned beside headline -->
+      <div class="lg:col-span-5 relative flex justify-center lg:justify-end items-start min-h-0 opacity-0 scale-95 transition-all duration-1000 lg:sticky lg:top-24 self-start w-full -mt-2 sm:mt-0" id="hero-right-container">
+        <div class="hero-visual-inner relative w-full max-w-[340px] sm:max-w-[380px] lg:max-w-none mx-auto lg:mx-0 lg:mr-0">
+        <div class="absolute top-[36%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] h-[280px] sm:w-[350px] sm:h-[350px] md:w-[400px] md:h-[400px] rounded-full border border-themeSecondary/20 animate-spin-slow pointer-events-none"></div>
+        <div class="absolute top-[36%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] sm:w-[400px] sm:h-[400px] md:w-[480px] md:h-[480px] rounded-full border-2 border-dashed border-themeAccent/10 pointer-events-none animate-[spin_25s_linear_infinite_reverse]"></div>
+        <div class="absolute top-0 -right-6 w-48 h-48 md:w-56 md:h-56 bg-themeAccent/20 rounded-full blur-3xl pointer-events-none animate-blob" style="animation-delay: 2s"></div>
+        <div class="absolute bottom-4 left-0 w-40 h-40 md:w-48 md:h-48 bg-themeSecondary/20 rounded-full blur-3xl pointer-events-none animate-blob" style="animation-delay: 4s"></div>
+        
+        <!-- Interactive 3D tilt Card -->
+        <div data-tilt class="tilt-element relative w-full max-w-[300px] sm:max-w-[340px] md:max-w-[380px] lg:w-80 xl:w-96 h-[360px] sm:h-[400px] md:h-[440px] lg:h-[460px] mx-auto lg:ml-auto lg:mr-0 rounded-3xl overflow-hidden shadow-2xl border-2 border-themeSecondary/30 hover:border-themeSecondary transition-all duration-500 bg-themePrimary/40 cursor-crosshair z-10 group">
+          <div class="absolute inset-0 bg-themeSecondary/20 mix-blend-overlay z-10 group-hover:bg-transparent transition-colors duration-700"></div>
+          <div class="absolute top-0 left-0 w-full h-1 bg-themeSecondary/50 shadow-[0_0_15px_#00C897] z-20 animate-scan"></div>
+
+          <picture>
+  <source srcset="images/hero_server.webp" type="image/webp">
+  <img src="images/hero_server.webp" alt="Futuristic Server Room" class="w-full h-full object-cover brightness-90 contrast-125 transition-transform duration-700 group-hover:scale-110" />
+</picture>
+          
+          <!-- Neural telemetry card -->
+          <div class="absolute bottom-6 left-6 right-6 bg-themePrimary/90 backdrop-blur-xl p-4 rounded-2xl border border-themeBorder/50 transition-all duration-500 hover:border-themeAccent z-20 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+            <div class="flex items-center gap-3">
+              <div class="relative flex h-4 w-4">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-themeSecondary opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-4 w-4 bg-themeSecondary"></span>
+              </div>
+              <span class="font-outfit font-bold text-white text-sm tracking-wide">Stackly Core Active</span>
+            </div>
+            <div class="w-full bg-themeBorder/50 h-1.5 rounded-full mt-3 overflow-hidden">
+              <div class="bg-themeSecondary h-full rounded-full w-3/4 animate-pulse"></div>
+            </div>
+            <p class="text-xs text-themeSecondary mt-2 font-mono">Processing: 8.4 TFLOPs</p>
+          </div>
+        </div>
+
+        <!-- Floating Glassmorphic Elements -->
+        <div class="absolute top-2 -left-4 sm:-left-8 md:-left-12 bg-themeCard/80 backdrop-blur-xl border border-themeBorder p-3 sm:p-4 rounded-2xl shadow-[0_0_25px_rgba(0,200,151,0.1)] z-20 animate-float" style="animation-delay: 0s;">
+          <div class="flex items-center gap-3 sm:gap-4">
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-themeSecondary/20 flex items-center justify-center text-themeSecondary border border-themeSecondary/30">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div>
+              <p class="text-xs text-themeTextMuted">Security</p>
+              <p class="font-bold text-white text-sm">Encrypted</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="absolute top-[42%] -right-2 sm:-right-6 md:-right-10 bg-themeCard/80 backdrop-blur-xl border border-themeBorder p-3 sm:p-4 rounded-2xl shadow-[0_0_25px_rgba(0,200,151,0.1)] z-20 animate-float" style="animation-delay: 1.5s;">
+          <div class="flex flex-col gap-2">
+            <div class="flex justify-between items-center text-xs">
+              <span class="text-themeTextMuted">Sync</span>
+              <span class="text-themeAccent font-bold">99.9%</span>
+            </div>
+            <div class="flex gap-1 items-end h-8">
+              <div class="w-2 bg-themeSecondary rounded-t-sm h-full animate-pulse"></div>
+              <div class="w-2 bg-themeSecondary rounded-t-sm h-3/4 animate-pulse" style="animation-delay: 0.2s"></div>
+              <div class="w-2 bg-themeSecondary rounded-t-sm h-4/5 animate-pulse" style="animation-delay: 0.4s"></div>
+              <div class="w-2 bg-themeSecondary rounded-t-sm h-full animate-pulse" style="animation-delay: 0.6s"></div>
+              <div class="w-2 bg-themeSecondary rounded-t-sm h-2/3 animate-pulse" style="animation-delay: 0.8s"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="absolute bottom-2 left-6 sm:left-4 md:left-0 bg-themeCard/80 backdrop-blur-xl border border-themeBorder p-3 sm:p-4 rounded-full shadow-[0_0_25px_rgba(0,200,151,0.1)] z-20 animate-bounce-slow">
+          <i class="fa-brands fa-react text-[#61DAFB] text-2xl sm:text-3xl opacity-90"></i>
+        </div>
+        
+        <div class="absolute -top-3 right-6 sm:right-10 md:right-4 bg-themeCard/80 backdrop-blur-xl border border-themeBorder p-3 sm:p-4 rounded-full shadow-[0_0_25px_rgba(0,200,151,0.1)] z-20 animate-wiggle">
+          <i class="fa-brands fa-aws text-[#FF9900] text-2xl sm:text-3xl opacity-90"></i>
+        </div>
+
+        <!-- Secondary hero image stack -->
+        <div class="absolute bottom-8 right-0 sm:right-2 w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-themeSecondary/40 shadow-lg z-20 animate-float opacity-90" style="animation-delay: 2.5s;">
+          <picture>
+            <source srcset="images/hero_cloud_ops.webp" type="image/webp">
+            <img src="images/hero_cloud_ops.webp" alt="Cloud stack preview" class="w-full h-full object-cover" loading="lazy" width="640" height="360">
+          </picture>
+        </div>
+        <div class="absolute top-10 right-0 sm:-right-2 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-themeAccent/40 shadow-lg z-20 animate-bounce-slow opacity-90">
+          <picture>
+            <source srcset="images/hero_cyber_shield.webp" type="image/webp">
+            <img src="images/hero_cyber_shield.webp" alt="Security preview" class="w-full h-full object-cover" loading="lazy" width="640" height="360">
+          </picture>
+        </div>
+        </div>
+      </div>
+
+      </div><!-- end top hero row -->
+
+      <!-- Full-width blocks below headline row -->
+      <div class="flex flex-col gap-6 lg:gap-8 w-full">
+
+        <!-- Hero feature highlights with WebP imagery -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 transition-all duration-1000 translate-y-8 opacity-0" id="hero-features">
+          <article class="hero-feature-card bg-themeCard border border-themeBorder rounded-2xl overflow-hidden group">
+            <div class="h-28 overflow-hidden">
+              <picture>
+                <source srcset="images/hero_cloud_ops.webp" type="image/webp">
+                <img src="images/hero_cloud_ops.webp" alt="Cloud operations dashboard" class="w-full h-full object-cover transition-transform duration-500" loading="lazy" width="640" height="360">
+              </picture>
+            </div>
+            <div class="p-4">
+              <div class="flex items-center gap-2 mb-1">
+                <i class="fa-solid fa-cloud text-themeSecondary text-sm"></i>
+                <h3 class="font-outfit font-bold text-sm text-themeText">Cloud Ops</h3>
+              </div>
+              <p class="text-xs text-themeTextMuted leading-relaxed">Multi-region deployments with auto-scaling and cost optimization built in.</p>
+            </div>
+          </article>
+          <article class="hero-feature-card bg-themeCard border border-themeBorder rounded-2xl overflow-hidden group">
+            <div class="h-28 overflow-hidden">
+              <picture>
+                <source srcset="images/hero_cyber_shield.webp" type="image/webp">
+                <img src="images/hero_cyber_shield.webp" alt="Cybersecurity shield visualization" class="w-full h-full object-cover transition-transform duration-500" loading="lazy" width="640" height="360">
+              </picture>
+            </div>
+            <div class="p-4">
+              <div class="flex items-center gap-2 mb-1">
+                <i class="fa-solid fa-shield-virus text-themeSecondary text-sm"></i>
+                <h3 class="font-outfit font-bold text-sm text-themeText">Cyber Defense</h3>
+              </div>
+              <p class="text-xs text-themeTextMuted leading-relaxed">SOC-ready monitoring, penetration testing, and compliance-ready audits.</p>
+            </div>
+          </article>
+          <article class="hero-feature-card bg-themeCard border border-themeBorder rounded-2xl overflow-hidden group">
+            <div class="h-28 overflow-hidden">
+              <picture>
+                <source srcset="images/hero_ai_neural.webp" type="image/webp">
+                <img src="images/hero_ai_neural.webp" alt="AI neural network visualization" class="w-full h-full object-cover transition-transform duration-500" loading="lazy" width="640" height="360">
+              </picture>
+            </div>
+            <div class="p-4">
+              <div class="flex items-center gap-2 mb-1">
+                <i class="fa-solid fa-brain text-themeSecondary text-sm"></i>
+                <h3 class="font-outfit font-bold text-sm text-themeText">AI Automation</h3>
+              </div>
+              <p class="text-xs text-themeTextMuted leading-relaxed">Custom ML pipelines that automate support, analytics, and reporting.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Trust banner -->
+        <div class="mt-4 rounded-2xl border border-themeBorder overflow-hidden transition-all duration-1000 translate-y-8 opacity-0" id="hero-trust">
+          <picture>
+            <source srcset="images/hero_trust_banner.webp" type="image/webp">
+            <img src="images/hero_trust_banner.webp" alt="Trusted by global technology partners" class="w-full h-16 sm:h-20 object-cover opacity-90" loading="lazy" width="800" height="120">
+          </picture>
+          <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-themeCard/80 backdrop-blur-sm -mt-1">
+            <p class="text-xs sm:text-sm text-themeTextMuted font-medium">Trusted by 500+ teams worldwide</p>
+            <div class="flex flex-wrap gap-2 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">
+              <span class="px-2.5 py-1 rounded-full bg-themeSecondary/10 text-themeSecondary border border-themeSecondary/20">ISO 27001</span>
+              <span class="px-2.5 py-1 rounded-full bg-themeAccent/10 text-themeAccent border border-themeAccent/20">SOC 2</span>
+              <span class="px-2.5 py-1 rounded-full bg-themeSecondary/10 text-themeSecondary border border-themeSecondary/20">GDPR Ready</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Stats Panel -->
+        <div class="grid grid-cols-3 gap-4 pt-6 lg:pt-8 border-t border-themeBorder transition-all duration-1000 translate-y-8 opacity-0" id="hero-stats">
+          <div class="bg-themeCard border border-themeBorder p-4 rounded-2xl hover:border-themeSecondary transition-all duration-300 scale-95 hover:scale-100 shadow-md">
+            <h3 class="font-outfit font-extrabold text-2xl md:text-3xl text-themeSecondary counter-value" data-target="2500">0</h3>
+            <p class="text-xs md:text-sm text-themeTextMuted mt-1">Happy Customers</p>
+          </div>
+          <div class="bg-themeCard border border-themeBorder p-4 rounded-2xl hover:border-themeSecondary transition-all duration-300 scale-95 hover:scale-100 shadow-md">
+            <h3 class="font-outfit font-extrabold text-2xl md:text-3xl text-themeSecondary counter-value" data-target="1200">0</h3>
+            <p class="text-xs md:text-sm text-themeTextMuted mt-1">Projects Completed</p>
+          </div>
+          <div class="bg-themeCard border border-themeBorder p-4 rounded-2xl hover:border-themeSecondary transition-all duration-300 scale-95 hover:scale-100 shadow-md">
+            <h3 class="font-outfit font-extrabold text-2xl md:text-3xl text-themeSecondary counter-value" data-target="15">0</h3>
+            <p class="text-xs md:text-sm text-themeTextMuted mt-1">Years Experience</p>
+          </div>
+        </div>
+
+      </div><!-- end full-width hero blocks -->
+
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- TECH STACK / PARTNERS MARQUEE SECTION -->
+  <!-- ============================================= -->
+  <section id="techstack-section" class="py-12 border-t border-themeBorder bg-themePrimary/5 overflow-hidden scroll-mt-28">
+    <div class="max-w-7xl mx-auto px-6 text-center mb-8">
+      <p class="font-outfit text-sm font-semibold tracking-[0.2em] text-themeTextMuted uppercase">Trusted by Leading Brands & Built with Modern Tech</p>
+    </div>
+    <div class="relative overflow-hidden">
+      <div class="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-themeBg to-transparent z-10 pointer-events-none"></div>
+      <div class="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-themeBg to-transparent z-10 pointer-events-none"></div>
+      <div class="marquee-track animate-marquee">
+        <!-- First set -->
+        <div class="flex items-center gap-16 px-8">
+          <div class="flex items-center gap-3 opacity-50 hover:opacity-100 transition-opacity duration-300">
+            <i class="fa-brands fa-aws text-4xl text-[#FF9900]"></i>
+            <span class="font-outfit font-bold text-lg text-themeTextMuted">AWS</span>
+          </div>
+          <div class="flex items-center gap-3 opacity-50 hover:opacity-100 transition-opacity duration-300">
+            <i class="fa-brands fa-google text-4xl text-[#4285F4]"></i>
+            <span class="font-outfit font-bold text-lg text-themeTextMuted">Google Cloud</span>
+          </div>
+          <div class="flex items-center gap-3 opacity-50 hover:opacity-100 transition-opacity duration-300">
+            <i class="fa-brands fa-microsoft text-4xl text-[#00A4EF]"></i>
+            <span class="font-outfit font-bold text-lg text-themeTextMuted">Azure</span>
+          </div>
+          <div class="flex items-center gap-3 opacity-50 hover:opacity-100 transition-opacity duration-300">
+            <i class="fa-brands fa-docker text-4xl text-[#2496ED]"></i>
+            <span class="font-outfit font-bold text-lg text-themeTextMuted">Docker</span>
+          </div>
+          <div class="flex items-center gap-3 opacity-50 hover:opacity-100 transition-opacity duration-300">
+            <i class="fa-brands fa-react text-4xl text-[#61DAFB]"></i>
+            <span class="font-outfit font-bold text-lg text-themeTextMuted">React</span>
+          </div>
+          <div class="flex items-center gap-3 opacity-50 hover:opacity-100 transition-opacity duration-300">
+            <i class="fa-brands fa-python text-4xl text-[#3776AB]"></i>
+            <span class="font-outfit font-bold text-lg text-themeTextMuted">Python</span>
+          </div>
+          <div class="flex items-center gap-3 opacity-50 hover:opacity-100 transition-opacity duration-300">
+            <i class="fa-brands fa-node-js text-4xl text-[#339933]"></i>
+            <span class="font-outfit font-bold text-lg text-themeTextMuted">Node.js</span>
+          </div>
+          <div class="flex items-center gap-3 opacity-50 hover:opacity-100 transition-opacity duration-300">
+            <i class="fa-brands fa-github text-4xl text-white"></i>
+            <span class="font-outfit font-bold text-lg text-themeTextMuted">GitHub</span>
+          </div>
+        </div>
+        <!-- Second set (duplicate for seamless loop) -->
+        <div class="flex items-center gap-16 px-8">
+          <div class="flex items-center gap-3 opacity-50 hover:opacity-100 transition-opacity duration-300">
+            <i class="fa-brands fa-aws text-4xl text-[#FF9900]"></i>
+            <span class="font-outfit font-bold text-lg text-themeTextMuted">AWS</span>
+          </div>
+          <div class="flex items-center gap-3 opacity-50 hover:opacity-100 transition-opacity duration-300">
+            <i class="fa-brands fa-google text-4xl text-[#4285F4]"></i>
+            <span class="font-outfit font-bold text-lg text-themeTextMuted">Google Cloud</span>
+          </div>
+          <div class="flex items-center gap-3 opacity-50 hover:opacity-100 transition-opacity duration-300">
+            <i class="fa-brands fa-microsoft text-4xl text-[#00A4EF]"></i>
+            <span class="font-outfit font-bold text-lg text-themeTextMuted">Azure</span>
+          </div>
+          <div class="flex items-center gap-3 opacity-50 hover:opacity-100 transition-opacity duration-300">
+            <i class="fa-brands fa-docker text-4xl text-[#2496ED]"></i>
+            <span class="font-outfit font-bold text-lg text-themeTextMuted">Docker</span>
+          </div>
+          <div class="flex items-center gap-3 opacity-50 hover:opacity-100 transition-opacity duration-300">
+            <i class="fa-brands fa-react text-4xl text-[#61DAFB]"></i>
+            <span class="font-outfit font-bold text-lg text-themeTextMuted">React</span>
+          </div>
+          <div class="flex items-center gap-3 opacity-50 hover:opacity-100 transition-opacity duration-300">
+            <i class="fa-brands fa-python text-4xl text-[#3776AB]"></i>
+            <span class="font-outfit font-bold text-lg text-themeTextMuted">Python</span>
+          </div>
+          <div class="flex items-center gap-3 opacity-50 hover:opacity-100 transition-opacity duration-300">
+            <i class="fa-brands fa-node-js text-4xl text-[#339933]"></i>
+            <span class="font-outfit font-bold text-lg text-themeTextMuted">Node.js</span>
+          </div>
+          <div class="flex items-center gap-3 opacity-50 hover:opacity-100 transition-opacity duration-300">
+            <i class="fa-brands fa-github text-4xl text-white"></i>
+            <span class="font-outfit font-bold text-lg text-themeTextMuted">GitHub</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- ABOUT US SECTION -->
+  <!-- ============================================= -->
+  <section id="about-section" class="py-24 border-t border-themeBorder bg-themePrimary/10 relative scroll-mt-28">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+      
+      <!-- Left Column (Image Grid) -->
+      <div class="lg:col-span-6 grid grid-cols-2 gap-4 relative" id="about-grid-container">
+        <div data-tilt class="tilt-element relative rounded-2xl overflow-hidden border border-themeBorder hover:border-themeSecondary transition-all duration-300 h-44 shadow-lg opacity-0 translate-y-12 cursor-pointer" id="about-img-1">
+          <picture>
+  <source srcset="images/about_team_meeting.webp" type="image/webp">
+  <img src="images/about_team_meeting.webp" alt="Team Meeting" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
+</picture>
+        </div>
+        <div data-tilt class="tilt-element relative rounded-2xl overflow-hidden border border-themeBorder hover:border-themeSecondary transition-all duration-300 h-44 mt-6 shadow-lg opacity-0 translate-y-12 cursor-pointer" id="about-img-2">
+          <img src="images/about_developer.webp" alt="Developer Workspace" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+        </div>
+        <div data-tilt class="tilt-element relative rounded-2xl overflow-hidden border border-themeBorder hover:border-themeSecondary transition-all duration-300 h-44 -mt-6 shadow-lg opacity-0 translate-y-12 cursor-pointer" id="about-img-3">
+          <picture>
+  <source srcset="images/about_support.webp" type="image/webp">
+  <img src="images/about_support.webp" alt="Support Hub" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
+</picture>
+        </div>
+        <div data-tilt class="tilt-element relative rounded-2xl overflow-hidden border border-themeBorder hover:border-themeSecondary transition-all duration-300 h-44 shadow-lg opacity-0 translate-y-12 cursor-pointer" id="about-img-4">
+          <img src="images/about_innovation.webp" alt="Innovation Lab" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+        </div>
+      </div>
+
+      <!-- Right Column (Content) -->
+      <div class="lg:col-span-6 flex flex-col gap-6 text-left" data-scroll="fade-up">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-themeSecondary/10 border border-themeSecondary/20 w-fit">
+          <i class="fa-solid fa-user-gear text-themeSecondary text-xs"></i>
+          <span class="font-outfit text-sm font-semibold tracking-wider text-themeSecondary uppercase">About Us</span>
+        </div>
+        <h2 class="font-outfit font-extrabold text-3xl md:text-4xl text-white tracking-tight leading-tight">
+          Innovating the Future with Cutting Edge Technology
+        </h2>
+        <p class="text-themeTextMuted leading-relaxed">
+          Welcome to Stackly, your go-to platform for modern, high-performance, and visually stunning IT solutions. We specialize in creating dark, sleek, and futuristic architectures that cater to technology brands, startups, software companies, and digital innovators.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-2" data-scroll-container>
+          <div class="flex items-center gap-3 transition-all duration-500 hover:translate-x-2" data-scroll-item>
+            <div class="w-8 h-8 rounded-lg bg-themeSecondary/10 flex items-center justify-center text-themeSecondary">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <span class="font-medium text-white text-sm">Adaptive Infrastructure</span>
+          </div>
+          <div class="flex items-center gap-3 transition-all duration-500 hover:translate-x-2" data-scroll-item>
+            <div class="w-8 h-8 rounded-lg bg-themeSecondary/10 flex items-center justify-center text-themeSecondary">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <span class="font-medium text-white text-sm">Enterprise Security</span>
+          </div>
+          <div class="flex items-center gap-3 transition-all duration-500 hover:translate-x-2" data-scroll-item>
+            <div class="w-8 h-8 rounded-lg bg-themeSecondary/10 flex items-center justify-center text-themeSecondary">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <span class="font-medium text-white text-sm">Automated Workflows</span>
+          </div>
+          <div class="flex items-center gap-3 transition-all duration-500 hover:translate-x-2" data-scroll-item>
+            <div class="w-8 h-8 rounded-lg bg-themeSecondary/10 flex items-center justify-center text-themeSecondary">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <span class="font-medium text-white text-sm">Full-Stack Cloud Telemetry</span>
+          </div>
+        </div>
+        <div>
+          <a href="#services-section" class="px-8 py-3 bg-themeAccent hover:bg-white text-themePrimary font-bold rounded-full transition-all duration-300 inline-block hover:shadow-[0_0_20px_var(--theme-accent)] shimmer-btn">
+            Learn More
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- SERVICES SECTION -->
+  <!-- ============================================= -->
+  <section id="services-section" class="py-24 border-t border-themeBorder bg-themePrimary/20 relative scroll-mt-28">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      
+      <div class="flex flex-col items-center gap-4 mb-16" data-scroll="fade-up">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-themeSecondary/10 border border-themeSecondary/20 w-fit">
+          <i class="fa-solid fa-cubes text-themeSecondary text-xs"></i>
+          <span class="font-outfit text-sm font-semibold tracking-wider text-themeSecondary uppercase">Our Services</span>
+        </div>
+        <h2 class="font-outfit font-extrabold text-3xl md:text-5xl text-white tracking-tight max-w-2xl leading-tight">
+          Transforming Businesses with Next-Gen IT Solutions
+        </h2>
+        <p class="text-themeTextMuted max-w-3xl leading-relaxed">
+          At Stackly, we deliver innovative, secure, and scalable IT solutions designed to enhance efficiency, protect your data, and fuel business growth.
+        </p>
+      </div>
+
+      <!-- Services Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" data-scroll-container>
+        
+        <!-- Card 1 - Cloud Solutions -->
+        <div data-tilt data-scroll-item class="tilt-element group bg-themeCard border border-themeBorder p-6 rounded-2xl hover:border-themeSecondary hover:shadow-[0_0_30px_rgba(0,200,151,0.15)] transition-all duration-500 flex flex-col justify-between text-left h-[380px] opacity-0 translate-y-12 cursor-pointer">
+          <div>
+            <div class="relative w-full h-32 rounded-xl overflow-hidden mb-6 bg-themePrimary/30">
+              <picture>
+  <source srcset="images/service_cloud.webp" type="image/webp">
+  <img src="images/service_cloud.webp" alt="Cloud Solutions" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+</picture>
+              <div class="absolute inset-0 bg-gradient-to-t from-themeBg via-transparent to-transparent"></div>
+            </div>
+            <h3 class="font-outfit font-bold text-xl text-white mb-2 group-hover:text-themeSecondary transition-colors">Cloud Solutions</h3>
+            <p class="text-sm text-themeTextMuted">Secure, highly scalable cloud architectures tailored to power modern business workflows.</p>
+          </div>
+          <a href="#contact-section" class="flex items-center gap-2 text-themeSecondary group-hover:text-themeAccent text-sm font-semibold mt-4 transition-colors">
+            Get Details <i class="fa-solid fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+          </a>
+        </div>
+
+        <!-- Card 2 - Cybersecurity -->
+        <div data-tilt data-scroll-item class="tilt-element group bg-themeCard border border-themeBorder p-6 rounded-2xl hover:border-themeSecondary hover:shadow-[0_0_30px_rgba(0,200,151,0.15)] transition-all duration-500 flex flex-col justify-between text-left h-[380px] opacity-0 translate-y-12 cursor-pointer">
+          <div>
+            <div class="relative w-full h-32 rounded-xl overflow-hidden mb-6 bg-themePrimary/30">
+              <img src="images/service_security.webp" alt="Cybersecurity" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-themeBg via-transparent to-transparent"></div>
+            </div>
+            <h3 class="font-outfit font-bold text-xl text-white mb-2 group-hover:text-themeSecondary transition-colors">Cybersecurity</h3>
+            <p class="text-sm text-themeTextMuted">Protect your system architecture and data pipelines with military-grade security protocols.</p>
+          </div>
+          <a href="#contact-section" class="flex items-center gap-2 text-themeSecondary group-hover:text-themeAccent text-sm font-semibold mt-4 transition-colors">
+            Get Details <i class="fa-solid fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+          </a>
+        </div>
+
+        <!-- Card 3 - AI & Automation -->
+        <div data-tilt data-scroll-item class="tilt-element group bg-themeCard border border-themeBorder p-6 rounded-2xl hover:border-themeSecondary hover:shadow-[0_0_30px_rgba(0,200,151,0.15)] transition-all duration-500 flex flex-col justify-between text-left h-[380px] opacity-0 translate-y-12 cursor-pointer">
+          <div>
+            <div class="relative w-full h-32 rounded-xl overflow-hidden mb-6 bg-themePrimary/30">
+              <img src="images/service_ai.webp" alt="AI & Automation" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-themeBg via-transparent to-transparent"></div>
+            </div>
+            <h3 class="font-outfit font-bold text-xl text-white mb-2 group-hover:text-themeSecondary transition-colors">AI & Automation</h3>
+            <p class="text-sm text-themeTextMuted">Automate tedious business processes with custom AI agents and machine learning pipelines.</p>
+          </div>
+          <a href="#contact-section" class="flex items-center gap-2 text-themeSecondary group-hover:text-themeAccent text-sm font-semibold mt-4 transition-colors">
+            Get Details <i class="fa-solid fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+          </a>
+        </div>
+
+        <!-- Card 4 - IT Consulting -->
+        <div data-tilt data-scroll-item class="tilt-element group bg-themeCard border border-themeBorder p-6 rounded-2xl hover:border-themeSecondary hover:shadow-[0_0_30px_rgba(0,200,151,0.15)] transition-all duration-500 flex flex-col justify-between text-left h-[380px] opacity-0 translate-y-12 cursor-pointer">
+          <div>
+            <div class="relative w-full h-32 rounded-xl overflow-hidden mb-6 bg-themePrimary/30">
+              <img src="images/service_consulting.webp" alt="IT Consulting" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-themeBg via-transparent to-transparent"></div>
+            </div>
+            <h3 class="font-outfit font-bold text-xl text-white mb-2 group-hover:text-themeSecondary transition-colors">IT Consulting</h3>
+            <p class="text-sm text-themeTextMuted">Formulate data-driven tech strategies to optimize systems and drive organizational scale.</p>
+          </div>
+          <a href="#contact-section" class="flex items-center gap-2 text-themeSecondary group-hover:text-themeAccent text-sm font-semibold mt-4 transition-colors">
+            Get Details <i class="fa-solid fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- WHY CHOOSE US SECTION -->
+  <!-- ============================================= -->
+  <section id="choose-section" class="py-24 border-t border-themeBorder bg-themePrimary/10 scroll-mt-28">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+      
+      <div class="lg:col-span-6 flex flex-col gap-6 text-left" data-scroll="fade-right">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-themeSecondary/10 border border-themeSecondary/20 w-fit">
+          <i class="fa-solid fa-circle-question text-themeSecondary text-xs"></i>
+          <span class="font-outfit text-sm font-semibold tracking-wider text-themeSecondary uppercase">Why Choose Us?</span>
+        </div>
+        <h2 class="font-outfit font-extrabold text-3xl md:text-4xl text-white tracking-tight">
+          Why Stackly is the Right IT Partner for You
+        </h2>
+        <p class="text-themeTextMuted">
+          At Stackly, we are committed to delivering cutting-edge IT solutions that drive business growth, enhance security, and streamline operations.
+        </p>
+
+        <div class="flex flex-col gap-4 mt-2">
+          <div class="group bg-themeCard border border-themeBorder p-4 rounded-xl hover:border-themeSecondary cursor-pointer transition-all duration-300 hover:translate-x-2" onclick="toggleChooseDesc(1)">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-themeSecondary/10 flex items-center justify-center text-themeSecondary text-lg">
+                  <i class="fa-solid fa-gamepad"></i>
+                </div>
+                <h4 class="font-outfit font-bold text-white">Innovative Technology</h4>
+              </div>
+              <i id="choose-chevron-1" class="fa-solid fa-chevron-down text-themeTextMuted transition-transform duration-300"></i>
+            </div>
+            <p id="choose-desc-1" class="hidden mt-3 text-sm text-themeTextMuted pl-13 leading-relaxed">
+              We leverage modern WebP compression, serverless computing, and edge-native solutions to ensure your apps perform at breakneck speeds while remaining extremely lightweight.
+            </p>
+          </div>
+
+          <div class="group bg-themeCard border border-themeBorder p-4 rounded-xl hover:border-themeSecondary cursor-pointer transition-all duration-300 hover:translate-x-2" onclick="toggleChooseDesc(2)">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-themeSecondary/10 flex items-center justify-center text-themeSecondary text-lg">
+                  <i class="fa-solid fa-headset"></i>
+                </div>
+                <h4 class="font-outfit font-bold text-white">Reliable 24/7 Support</h4>
+              </div>
+              <i id="choose-chevron-2" class="fa-solid fa-chevron-down text-themeTextMuted transition-transform duration-300"></i>
+            </div>
+            <p id="choose-desc-2" class="hidden mt-3 text-sm text-themeTextMuted pl-13 leading-relaxed">
+              Our network operations center is continuously active, offering automated alerts, incident tracking, and immediate live responses from certified specialists.
+            </p>
+          </div>
+
+          <div class="group bg-themeCard border border-themeBorder p-4 rounded-xl hover:border-themeSecondary cursor-pointer transition-all duration-300 hover:translate-x-2" onclick="toggleChooseDesc(3)">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-themeSecondary/10 flex items-center justify-center text-themeSecondary text-lg">
+                  <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h4 class="font-outfit font-bold text-white">Security First Approach</h4>
+              </div>
+              <i id="choose-chevron-3" class="fa-solid fa-chevron-down text-themeTextMuted transition-transform duration-300"></i>
+            </div>
+            <p id="choose-desc-3" class="hidden mt-3 text-sm text-themeTextMuted pl-13 leading-relaxed">
+              Cybersecurity is built directly into our designs, not added as an afterthought. We implement multi-factor routing, HTTPS standards, and regular automated penetrative testing.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column (Image) -->
+      <div class="lg:col-span-6 relative flex justify-center items-center" data-scroll="fade-left">
+        <div class="absolute w-full h-full bg-gradient-to-tr from-themeSecondary/10 to-transparent blur-3xl rounded-full pointer-events-none"></div>
+        <div data-tilt class="tilt-element relative w-full h-[400px] rounded-3xl overflow-hidden border border-themeBorder shadow-2xl hover:border-themeSecondary transition-colors duration-500 cursor-crosshair">
+          <img src="images/why_choose_partner.webp" alt="Partner Network" class="w-full h-full object-cover contrast-105 hover:scale-105 transition-transform duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-themePrimary/95 via-themePrimary/20 to-transparent p-8 flex flex-col justify-end pointer-events-none">
+            <h3 class="font-outfit font-extrabold text-2xl text-white leading-tight">Partner with Stackly and transform your IT infrastructure today!</h3>
+            <p class="text-sm text-themeTextMuted mt-2">Ready to deploy within hours. Get full control panel access and automated cloud monitoring tools.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- PORTFOLIO / CASE STUDIES SECTION -->
+  <!-- ============================================= -->
+  <section id="portfolio-section" class="py-24 border-t border-themeBorder bg-themePrimary/20 relative scroll-mt-28">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="flex flex-col items-center gap-4 text-center mb-16" data-scroll="fade-up">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-themeSecondary/10 border border-themeSecondary/20 w-fit">
+          <i class="fa-solid fa-briefcase text-themeSecondary text-xs"></i>
+          <span class="font-outfit text-sm font-semibold tracking-wider text-themeSecondary uppercase">Our Portfolio</span>
+        </div>
+        <h2 class="font-outfit font-extrabold text-3xl md:text-5xl text-white tracking-tight max-w-2xl">
+          Featured Case Studies & Projects
+        </h2>
+        <p class="text-themeTextMuted max-w-3xl leading-relaxed">
+          Explore how we've helped businesses transform their digital infrastructure with enterprise-grade solutions.
+        </p>
+      </div>
+
+      <!-- Portfolio Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8" data-scroll-container>
+        
+        <!-- Case Study 1 -->
+        <div data-tilt data-scroll-item class="tilt-element group bg-themeCard border border-themeBorder rounded-2xl overflow-hidden hover:border-themeSecondary transition-all duration-500 hover:shadow-[0_10px_40px_rgba(0,200,151,0.15)] opacity-0 translate-y-12 cursor-pointer">
+          <div class="h-52 overflow-hidden relative">
+            <img src="images/case_ecommerce.webp" alt="E-Commerce Platform" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-themeBg via-themeBg/40 to-transparent"></div>
+            <div class="absolute top-4 left-4 flex gap-2">
+              <span class="bg-themeSecondary text-themePrimary text-xs font-bold px-3 py-1 rounded-full">E-Commerce</span>
+              <span class="bg-themeAccent/80 text-themePrimary text-xs font-bold px-3 py-1 rounded-full">AWS</span>
+            </div>
+            <div class="absolute bottom-4 right-4 bg-themePrimary/80 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-themeBorder">
+              <span class="text-xs font-mono text-themeSecondary">+340% Revenue</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-outfit font-bold text-lg text-white group-hover:text-themeSecondary transition-colors leading-snug">NovaMart — Cloud-Native E-Commerce Platform</h3>
+            <p class="text-sm text-themeTextMuted mt-3">Built a scalable microservices architecture handling 50K+ concurrent users with 99.99% uptime and real-time inventory sync.</p>
+            <div class="flex items-center gap-4 mt-4 pt-4 border-t border-themeBorder">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-clock text-themeSecondary text-xs"></i>
+                <span class="text-xs text-themeTextMuted">12 Weeks</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-users text-themeSecondary text-xs"></i>
+                <span class="text-xs text-themeTextMuted">8 Engineers</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case Study 2 -->
+        <div data-tilt data-scroll-item class="tilt-element group bg-themeCard border border-themeBorder rounded-2xl overflow-hidden hover:border-themeSecondary transition-all duration-500 hover:shadow-[0_10px_40px_rgba(0,200,151,0.15)] opacity-0 translate-y-12 cursor-pointer">
+          <div class="h-52 overflow-hidden relative">
+            <img src="images/case_healthcare.webp" alt="Healthcare Platform" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-themeBg via-themeBg/40 to-transparent"></div>
+            <div class="absolute top-4 left-4 flex gap-2">
+              <span class="bg-themeSecondary text-themePrimary text-xs font-bold px-3 py-1 rounded-full">Healthcare</span>
+              <span class="bg-themeAccent/80 text-themePrimary text-xs font-bold px-3 py-1 rounded-full">AI</span>
+            </div>
+            <div class="absolute bottom-4 right-4 bg-themePrimary/80 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-themeBorder">
+              <span class="text-xs font-mono text-themeSecondary">HIPAA Certified</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-outfit font-bold text-lg text-white group-hover:text-themeSecondary transition-colors leading-snug">MedSync — AI-Powered Patient Portal</h3>
+            <p class="text-sm text-themeTextMuted mt-3">Deployed a HIPAA-compliant telemedicine platform with AI diagnostics, reducing patient wait times by 65% across 200+ clinics.</p>
+            <div class="flex items-center gap-4 mt-4 pt-4 border-t border-themeBorder">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-clock text-themeSecondary text-xs"></i>
+                <span class="text-xs text-themeTextMuted">16 Weeks</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-users text-themeSecondary text-xs"></i>
+                <span class="text-xs text-themeTextMuted">12 Engineers</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case Study 3 -->
+        <div data-tilt data-scroll-item class="tilt-element group bg-themeCard border border-themeBorder rounded-2xl overflow-hidden hover:border-themeSecondary transition-all duration-500 hover:shadow-[0_10px_40px_rgba(0,200,151,0.15)] opacity-0 translate-y-12 cursor-pointer">
+          <div class="h-52 overflow-hidden relative">
+            <img src="images/case_fintech.webp" alt="FinTech Dashboard" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-themeBg via-themeBg/40 to-transparent"></div>
+            <div class="absolute top-4 left-4 flex gap-2">
+              <span class="bg-themeSecondary text-themePrimary text-xs font-bold px-3 py-1 rounded-full">FinTech</span>
+              <span class="bg-themeAccent/80 text-themePrimary text-xs font-bold px-3 py-1 rounded-full">Security</span>
+            </div>
+            <div class="absolute bottom-4 right-4 bg-themePrimary/80 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-themeBorder">
+              <span class="text-xs font-mono text-themeSecondary">$2.4B Processed</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-outfit font-bold text-lg text-white group-hover:text-themeSecondary transition-colors leading-snug">VaultPay — Secure Financial Dashboard</h3>
+            <p class="text-sm text-themeTextMuted mt-3">Engineered a PCI-DSS compliant payment processing dashboard with real-time fraud detection and multi-currency support.</p>
+            <div class="flex items-center gap-4 mt-4 pt-4 border-t border-themeBorder">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-clock text-themeSecondary text-xs"></i>
+                <span class="text-xs text-themeTextMuted">20 Weeks</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-users text-themeSecondary text-xs"></i>
+                <span class="text-xs text-themeTextMuted">15 Engineers</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- TESTIMONIALS SECTION -->
+  <!-- ============================================= -->
+  <section id="testimonials-section" class="py-24 border-t border-themeBorder bg-themePrimary/10 relative scroll-mt-28 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="flex flex-col items-center gap-4 text-center mb-16" data-scroll="fade-up">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-themeSecondary/10 border border-themeSecondary/20 w-fit">
+          <i class="fa-solid fa-star text-themeSecondary text-xs"></i>
+          <span class="font-outfit text-sm font-semibold tracking-wider text-themeSecondary uppercase">Client Testimonials</span>
+        </div>
+        <h2 class="font-outfit font-extrabold text-3xl md:text-5xl text-white tracking-tight max-w-xl">
+          What Our Clients Say About Us
+        </h2>
+      </div>
+
+      <!-- Testimonial Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8" data-scroll-container>
+        
+        <!-- Testimonial 1 -->
+        <div data-scroll-item class="bg-themeCard border border-themeBorder p-8 rounded-2xl hover:border-themeSecondary transition-all duration-500 opacity-0 translate-y-12 relative group">
+          <div class="absolute top-6 right-6 text-themeSecondary/10 text-6xl leading-none font-serif">"</div>
+          <div class="flex gap-1 mb-4">
+            <i class="fa-solid fa-star text-themeAccent text-sm"></i>
+            <i class="fa-solid fa-star text-themeAccent text-sm"></i>
+            <i class="fa-solid fa-star text-themeAccent text-sm"></i>
+            <i class="fa-solid fa-star text-themeAccent text-sm"></i>
+            <i class="fa-solid fa-star text-themeAccent text-sm"></i>
+          </div>
+          <p class="text-themeTextMuted text-sm leading-relaxed mb-6">
+            "Stackly completely transformed our infrastructure. Their cloud migration reduced our operational costs by 45% and improved system uptime to 99.99%. The team's expertise in AWS and Kubernetes is unmatched."
+          </p>
+          <div class="flex items-center gap-4 pt-4 border-t border-themeBorder">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-themeSecondary to-themeAccent flex items-center justify-center text-white font-bold text-lg">
+              JD
+            </div>
+            <div>
+              <h4 class="font-outfit font-bold text-white text-sm">James Davidson</h4>
+              <p class="text-xs text-themeTextMuted">CTO, NovaMart Inc.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div data-scroll-item class="bg-themeCard border border-themeBorder p-8 rounded-2xl hover:border-themeSecondary transition-all duration-500 opacity-0 translate-y-12 relative group">
+          <div class="absolute top-6 right-6 text-themeSecondary/10 text-6xl leading-none font-serif">"</div>
+          <div class="flex gap-1 mb-4">
+            <i class="fa-solid fa-star text-themeAccent text-sm"></i>
+            <i class="fa-solid fa-star text-themeAccent text-sm"></i>
+            <i class="fa-solid fa-star text-themeAccent text-sm"></i>
+            <i class="fa-solid fa-star text-themeAccent text-sm"></i>
+            <i class="fa-solid fa-star text-themeAccent text-sm"></i>
+          </div>
+          <p class="text-themeTextMuted text-sm leading-relaxed mb-6">
+            "The AI automation pipeline Stackly built for us handles 10,000 patient records daily with zero errors. Their HIPAA-compliant architecture gave us peace of mind and freed our team to focus on patient care."
+          </p>
+          <div class="flex items-center gap-4 pt-4 border-t border-themeBorder">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-[#EC4899] to-[#8B5CF6] flex items-center justify-center text-white font-bold text-lg">
+              SP
+            </div>
+            <div>
+              <h4 class="font-outfit font-bold text-white text-sm">Dr. Sarah Patel</h4>
+              <p class="text-xs text-themeTextMuted">Director, MedSync Health</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div data-scroll-item class="bg-themeCard border border-themeBorder p-8 rounded-2xl hover:border-themeSecondary transition-all duration-500 opacity-0 translate-y-12 relative group">
+          <div class="absolute top-6 right-6 text-themeSecondary/10 text-6xl leading-none font-serif">"</div>
+          <div class="flex gap-1 mb-4">
+            <i class="fa-solid fa-star text-themeAccent text-sm"></i>
+            <i class="fa-solid fa-star text-themeAccent text-sm"></i>
+            <i class="fa-solid fa-star text-themeAccent text-sm"></i>
+            <i class="fa-solid fa-star text-themeAccent text-sm"></i>
+            <i class="fa-solid fa-star-half-stroke text-themeAccent text-sm"></i>
+          </div>
+          <p class="text-themeTextMuted text-sm leading-relaxed mb-6">
+            "After Stackly implemented their cybersecurity framework, we haven't had a single breach in 18 months. Their proactive threat monitoring and incident response saved us an estimated $3M in potential losses."
+          </p>
+          <div class="flex items-center gap-4 pt-4 border-t border-themeBorder">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-[#06B6D4] to-[#10B981] flex items-center justify-center text-white font-bold text-lg">
+              MK
+            </div>
+            <div>
+              <h4 class="font-outfit font-bold text-white text-sm">Michael Kruger</h4>
+              <p class="text-xs text-themeTextMuted">CISO, VaultPay Financial</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- PRICING SECTION -->
+  <!-- ============================================= -->
+  <section id="pricing-section" class="py-24 border-t border-themeBorder bg-themePrimary/20 relative scroll-mt-28">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="flex flex-col items-center gap-4 text-center mb-16" data-scroll="fade-up">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-themeSecondary/10 border border-themeSecondary/20 w-fit">
+          <i class="fa-solid fa-tags text-themeSecondary text-xs"></i>
+          <span class="font-outfit text-sm font-semibold tracking-wider text-themeSecondary uppercase">Pricing Plans</span>
+        </div>
+        <h2 class="font-outfit font-extrabold text-3xl md:text-5xl text-white tracking-tight max-w-xl">
+          Transparent Pricing for Every Scale
+        </h2>
+        <p class="text-themeTextMuted max-w-2xl">Choose the plan that fits your business needs. All plans include 24/7 monitoring and dedicated support.</p>
+        
+        <!-- Monthly/Annual Toggle -->
+        <div class="flex items-center gap-3 mt-4">
+          <span class="text-sm font-medium text-themeTextMuted" id="toggle-monthly-label">Monthly</span>
+          <button onclick="togglePricingPeriod()" class="w-14 h-7 rounded-full bg-themeBorder p-1 flex items-center transition-colors duration-300 cursor-pointer relative" id="pricing-toggle-pill">
+            <span class="w-5 h-5 rounded-full bg-themeSecondary transition-all duration-300 transform translate-x-0" id="pricing-toggle-circle"></span>
+          </button>
+          <span class="text-sm font-medium text-themeTextMuted" id="toggle-annual-label">Annual <span class="text-themeAccent font-bold">(-20%)</span></span>
+        </div>
+      </div>
+
+      <!-- Pricing Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto" data-scroll-container>
+        
+        <!-- Starter Plan -->
+        <div data-scroll-item class="bg-themeCard border border-themeBorder p-8 rounded-2xl hover:border-themeSecondary transition-all duration-500 flex flex-col opacity-0 translate-y-12">
+          <div class="mb-6">
+            <div class="w-12 h-12 rounded-xl bg-themeSecondary/10 flex items-center justify-center text-themeSecondary text-xl mb-4">
+              <i class="fa-solid fa-rocket"></i>
+            </div>
+            <h3 class="font-outfit font-bold text-xl text-white">Starter</h3>
+            <p class="text-sm text-themeTextMuted mt-1">Perfect for small teams and startups</p>
+          </div>
+          <div class="mb-6">
+            <span class="font-outfit font-extrabold text-4xl text-white pricing-amount" data-monthly="499" data-annual="399">$499</span>
+            <span class="text-themeTextMuted text-sm pricing-period">/month</span>
+          </div>
+          <ul class="flex flex-col gap-3 mb-8 flex-1">
+            <li class="flex items-center gap-3 text-sm text-themeTextMuted"><i class="fa-solid fa-check text-themeSecondary text-xs"></i> Up to 5 team members</li>
+            <li class="flex items-center gap-3 text-sm text-themeTextMuted"><i class="fa-solid fa-check text-themeSecondary text-xs"></i> Basic cloud infrastructure</li>
+            <li class="flex items-center gap-3 text-sm text-themeTextMuted"><i class="fa-solid fa-check text-themeSecondary text-xs"></i> SSL & firewall protection</li>
+            <li class="flex items-center gap-3 text-sm text-themeTextMuted"><i class="fa-solid fa-check text-themeSecondary text-xs"></i> Email support (24h SLA)</li>
+            <li class="flex items-center gap-3 text-sm text-themeTextMuted"><i class="fa-solid fa-check text-themeSecondary text-xs"></i> Weekly status reports</li>
+          </ul>
+          <a href="#contact-section" class="w-full text-center border border-themeSecondary text-themeSecondary py-3 rounded-xl font-bold hover:bg-themeSecondary hover:text-themePrimary transition-all duration-300">
+            Get Started
+          </a>
+        </div>
+
+        <!-- Professional Plan (Popular) -->
+        <div data-scroll-item class="relative bg-themeCard border-2 border-themeSecondary p-8 rounded-2xl transition-all duration-500 flex flex-col opacity-0 translate-y-12 popular-badge shadow-[0_0_40px_rgba(0,200,151,0.15)]">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-themeSecondary to-themeAccent text-themePrimary text-xs font-extrabold px-6 py-1.5 rounded-full tracking-wider uppercase shadow-lg">
+            Most Popular
+          </div>
+          <div class="mb-6">
+            <div class="w-12 h-12 rounded-xl bg-themeSecondary/20 flex items-center justify-center text-themeSecondary text-xl mb-4">
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <h3 class="font-outfit font-bold text-xl text-white">Professional</h3>
+            <p class="text-sm text-themeTextMuted mt-1">Best value for growing businesses</p>
+          </div>
+          <div class="mb-6">
+            <span class="font-outfit font-extrabold text-4xl text-white pricing-amount" data-monthly="1299" data-annual="1039">$1,299</span>
+            <span class="text-themeTextMuted text-sm pricing-period">/month</span>
+          </div>
+          <ul class="flex flex-col gap-3 mb-8 flex-1">
+            <li class="flex items-center gap-3 text-sm text-themeTextMuted"><i class="fa-solid fa-check text-themeSecondary text-xs"></i> Up to 25 team members</li>
+            <li class="flex items-center gap-3 text-sm text-themeTextMuted"><i class="fa-solid fa-check text-themeSecondary text-xs"></i> Advanced cloud + CDN</li>
+            <li class="flex items-center gap-3 text-sm text-themeTextMuted"><i class="fa-solid fa-check text-themeSecondary text-xs"></i> AI-powered threat detection</li>
+            <li class="flex items-center gap-3 text-sm text-themeTextMuted"><i class="fa-solid fa-check text-themeSecondary text-xs"></i> Priority support (4h SLA)</li>
+            <li class="flex items-center gap-3 text-sm text-themeTextMuted"><i class="fa-solid fa-check text-themeSecondary text-xs"></i> Custom automation pipelines</li>
+            <li class="flex items-center gap-3 text-sm text-themeTextMuted"><i class="fa-solid fa-check text-themeSecondary text-xs"></i> Dedicated project manager</li>
+          </ul>
+          <a href="#contact-section" class="w-full text-center bg-themeSecondary text-themePrimary py-3 rounded-xl font-bold hover:bg-themeAccent hover:shadow-[0_0_20px_var(--theme-accent)] transition-all duration-300 shimmer-btn">
+            Get Started
+          </a>
+        </div>
+
+        <!-- Enterprise Plan -->
+        <div data-scroll-item class="bg-themeCard border border-themeBorder p-8 rounded-2xl hover:border-themeSecondary transition-all duration-500 flex flex-col opacity-0 translate-y-12">
+          <div class="mb-6">
+            <div class="w-12 h-12 rounded-xl bg-themeAccent/10 flex items-center justify-center text-themeAccent text-xl mb-4">
+              <i class="fa-solid fa-building"></i>
+            </div>
+            <h3 class="font-outfit font-bold text-xl text-white">Enterprise</h3>
+            <p class="text-sm text-themeTextMuted mt-1">For large-scale organizations</p>
+          </div>
+          <div class="mb-6">
+            <span class="font-outfit font-extrabold text-4xl text-white">Custom</span>
+            <span class="text-themeTextMuted text-sm"> pricing</span>
+          </div>
+          <ul class="flex flex-col gap-3 mb-8 flex-1">
+            <li class="flex items-center gap-3 text-sm text-themeTextMuted"><i class="fa-solid fa-check text-themeSecondary text-xs"></i> Unlimited team members</li>
+            <li class="flex items-center gap-3 text-sm text-themeTextMuted"><i class="fa-solid fa-check text-themeSecondary text-xs"></i> Multi-region infrastructure</li>
+            <li class="flex items-center gap-3 text-sm text-themeTextMuted"><i class="fa-solid fa-check text-themeSecondary text-xs"></i> SOC 2 & ISO 27001 compliance</li>
+            <li class="flex items-center gap-3 text-sm text-themeTextMuted"><i class="fa-solid fa-check text-themeSecondary text-xs"></i> 24/7 dedicated team (1h SLA)</li>
+            <li class="flex items-center gap-3 text-sm text-themeTextMuted"><i class="fa-solid fa-check text-themeSecondary text-xs"></i> Custom SLAs & contracts</li>
+            <li class="flex items-center gap-3 text-sm text-themeTextMuted"><i class="fa-solid fa-check text-themeSecondary text-xs"></i> On-site consultation</li>
+          </ul>
+          <a href="#contact-section" class="w-full text-center border border-themeAccent text-themeAccent py-3 rounded-xl font-bold hover:bg-themeAccent hover:text-themePrimary transition-all duration-300">
+            Contact Sales
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- TEAM SECTION -->
+  <!-- ============================================= -->
+  <section id="team-section" class="py-24 border-t border-themeBorder bg-themePrimary/10 relative scroll-mt-28">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="flex flex-col items-center gap-4 text-center mb-16" data-scroll="fade-up">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-themeSecondary/10 border border-themeSecondary/20 w-fit">
+          <i class="fa-solid fa-people-group text-themeSecondary text-xs"></i>
+          <span class="font-outfit text-sm font-semibold tracking-wider text-themeSecondary uppercase">Our Team</span>
+        </div>
+        <h2 class="font-outfit font-extrabold text-3xl md:text-5xl text-white tracking-tight max-w-xl">
+          Meet the Experts Behind Stackly
+        </h2>
+        <p class="text-themeTextMuted max-w-2xl">Our team of certified professionals brings decades of combined experience across cloud, security, and AI.</p>
+      </div>
+
+      <!-- Team Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" data-scroll-container>
+        
+        <!-- Team Member 1 -->
+        <div data-scroll-item class="group bg-themeCard border border-themeBorder rounded-2xl overflow-hidden hover:border-themeSecondary transition-all duration-500 opacity-0 translate-y-12">
+          <div class="h-56 overflow-hidden relative">
+            <img src="images/team_member_1.webp" alt="Alex Chen" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-themeBg via-transparent to-transparent"></div>
+          </div>
+          <div class="p-5 text-center">
+            <h4 class="font-outfit font-bold text-white text-lg">Alex Chen</h4>
+            <p class="text-xs text-themeSecondary font-semibold uppercase tracking-wider mt-1">CEO & Founder</p>
+            <p class="text-xs text-themeTextMuted mt-2">15+ years in enterprise cloud architecture and digital transformation.</p>
+            <div class="flex justify-center gap-3 text-themeTextMuted mt-4">
+              <a href="#" onclick="trigger404(event)" class="hover:text-themeSecondary transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+              <a href="#" onclick="trigger404(event)" class="hover:text-themeSecondary transition-colors"><i class="fa-brands fa-twitter text-lg"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Member 2 -->
+        <div data-scroll-item class="group bg-themeCard border border-themeBorder rounded-2xl overflow-hidden hover:border-themeSecondary transition-all duration-500 opacity-0 translate-y-12">
+          <div class="h-56 overflow-hidden relative">
+            <img src="images/team_member_2.webp" alt="Priya Sharma" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-themeBg via-transparent to-transparent"></div>
+          </div>
+          <div class="p-5 text-center">
+            <h4 class="font-outfit font-bold text-white text-lg">Priya Sharma</h4>
+            <p class="text-xs text-themeSecondary font-semibold uppercase tracking-wider mt-1">CTO & Lead Architect</p>
+            <p class="text-xs text-themeTextMuted mt-2">Expert in microservices, Kubernetes orchestration, and DevOps pipelines.</p>
+            <div class="flex justify-center gap-3 text-themeTextMuted mt-4">
+              <a href="#" onclick="trigger404(event)" class="hover:text-themeSecondary transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+              <a href="#" onclick="trigger404(event)" class="hover:text-themeSecondary transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Member 3 -->
+        <div data-scroll-item class="group bg-themeCard border border-themeBorder rounded-2xl overflow-hidden hover:border-themeSecondary transition-all duration-500 opacity-0 translate-y-12">
+          <div class="h-56 overflow-hidden relative">
+            <img src="images/team_member_3.webp" alt="Marcus Johnson" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-themeBg via-transparent to-transparent"></div>
+          </div>
+          <div class="p-5 text-center">
+            <h4 class="font-outfit font-bold text-white text-lg">Marcus Johnson</h4>
+            <p class="text-xs text-themeSecondary font-semibold uppercase tracking-wider mt-1">Head of Cybersecurity</p>
+            <p class="text-xs text-themeTextMuted mt-2">CISSP certified with specialization in zero-trust architecture and threat hunting.</p>
+            <div class="flex justify-center gap-3 text-themeTextMuted mt-4">
+              <a href="#" onclick="trigger404(event)" class="hover:text-themeSecondary transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+              <a href="#" onclick="trigger404(event)" class="hover:text-themeSecondary transition-colors"><i class="fa-brands fa-twitter text-lg"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Member 4 -->
+        <div data-scroll-item class="group bg-themeCard border border-themeBorder rounded-2xl overflow-hidden hover:border-themeSecondary transition-all duration-500 opacity-0 translate-y-12">
+          <div class="h-56 overflow-hidden relative">
+            <img src="images/team_member_4.webp" alt="Elena Rodriguez" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-themeBg via-transparent to-transparent"></div>
+          </div>
+          <div class="p-5 text-center">
+            <h4 class="font-outfit font-bold text-white text-lg">Elena Rodriguez</h4>
+            <p class="text-xs text-themeSecondary font-semibold uppercase tracking-wider mt-1">AI/ML Lead</p>
+            <p class="text-xs text-themeTextMuted mt-2">PhD in Machine Learning. Builds intelligent automation systems and NLP pipelines.</p>
+            <div class="flex justify-center gap-3 text-themeTextMuted mt-4">
+              <a href="#" onclick="trigger404(event)" class="hover:text-themeSecondary transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+              <a href="#" onclick="trigger404(event)" class="hover:text-themeSecondary transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- BLOG SECTION -->
+  <!-- ============================================= -->
+  <section id="blog-section" class="py-24 border-t border-themeBorder bg-themePrimary/20 relative scroll-mt-28">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="flex flex-col items-center gap-4 text-center mb-16" data-scroll="fade-up">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-themeSecondary/10 border border-themeSecondary/20 w-fit">
+          <i class="fa-solid fa-feather text-themeSecondary text-xs"></i>
+          <span class="font-outfit text-sm font-semibold tracking-wider text-themeSecondary uppercase">Latest Blog</span>
+        </div>
+        <h2 class="font-outfit font-extrabold text-3xl md:text-5xl text-white tracking-tight max-w-xl">
+          Stay Ahead With Our Latest Tech Insights
+        </h2>
+      </div>
+
+      <!-- Blog Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8" data-scroll-container>
+        
+        <!-- Blog 1 -->
+        <article data-tilt data-scroll-item class="tilt-element group bg-themeCard border border-themeBorder rounded-2xl overflow-hidden hover:border-themeSecondary transition-all duration-300 hover:shadow-[0_10px_30px_rgba(0,0,0,0.3)] opacity-0 translate-y-12 cursor-pointer">
+          <div class="h-48 overflow-hidden relative">
+            <img src="images/blog_cloud.webp" alt="Cloud Future" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute top-4 left-4 bg-themeSecondary text-themePrimary text-xs font-bold px-3 py-1 rounded-full">Cloud</div>
+          </div>
+          <div class="p-6">
+            <span class="text-xs text-themeTextMuted"><i class="fa-regular fa-calendar mr-1"></i> May 22, 2026</span>
+            <h3 class="font-outfit font-bold text-lg text-white mt-2 group-hover:text-themeSecondary transition-colors leading-snug">The Future of Cloud Infrastructure in 2026</h3>
+            <p class="text-sm text-themeTextMuted mt-2">Explore how serverless networks and micro-containers are cutting deployment overhead by 40%.</p>
+            <a href="#contact-section" class="inline-flex items-center gap-2 text-themeSecondary hover:text-themeAccent text-sm font-bold mt-4 transition-colors">
+              Read Article <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Blog 2 -->
+        <article data-tilt data-scroll-item class="tilt-element group bg-themeCard border border-themeBorder rounded-2xl overflow-hidden hover:border-themeSecondary transition-all duration-300 hover:shadow-[0_10px_30px_rgba(0,0,0,0.3)] opacity-0 translate-y-12 cursor-pointer">
+          <div class="h-48 overflow-hidden relative">
+            <img src="images/blog_cyber.webp" alt="Cyber Threats" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute top-4 left-4 bg-themeSecondary text-themePrimary text-xs font-bold px-3 py-1 rounded-full">Cybersecurity</div>
+          </div>
+          <div class="p-6">
+            <span class="text-xs text-themeTextMuted"><i class="fa-regular fa-calendar mr-1"></i> May 18, 2026</span>
+            <h3 class="font-outfit font-bold text-lg text-white mt-2 group-hover:text-themeSecondary transition-colors leading-snug">Defending Against Next-Gen Cyber Threats</h3>
+            <p class="text-sm text-themeTextMuted mt-2">Learn practical ways to protect user credentials and databases from automated malware vectors.</p>
+            <a href="#contact-section" class="inline-flex items-center gap-2 text-themeSecondary hover:text-themeAccent text-sm font-bold mt-4 transition-colors">
+              Read Article <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Blog 3 -->
+        <article data-tilt data-scroll-item class="tilt-element group bg-themeCard border border-themeBorder rounded-2xl overflow-hidden hover:border-themeSecondary transition-all duration-300 hover:shadow-[0_10px_30px_rgba(0,0,0,0.3)] opacity-0 translate-y-12 cursor-pointer">
+          <div class="h-48 overflow-hidden relative">
+            <img src="images/blog_ai.webp" alt="AI Startups" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute top-4 left-4 bg-themeSecondary text-themePrimary text-xs font-bold px-3 py-1 rounded-full">Automation</div>
+          </div>
+          <div class="p-6">
+            <span class="text-xs text-themeTextMuted"><i class="fa-regular fa-calendar mr-1"></i> May 14, 2026</span>
+            <h3 class="font-outfit font-bold text-lg text-white mt-2 group-hover:text-themeSecondary transition-colors leading-snug">How AI Automation is Scaling Startups</h3>
+            <p class="text-sm text-themeTextMuted mt-2">Integrating LLMs and robotic code routines into daily company tech processes for massive efficiency.</p>
+            <a href="#contact-section" class="inline-flex items-center gap-2 text-themeSecondary hover:text-themeAccent text-sm font-bold mt-4 transition-colors">
+              Read Article <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- FAQ SECTION -->
+  <!-- ============================================= -->
+  <section id="faq-section" class="py-24 border-t border-themeBorder bg-themePrimary/10 relative scroll-mt-28">
+    <div class="max-w-4xl mx-auto px-6">
+      
+      <div class="flex flex-col items-center gap-4 text-center mb-16" data-scroll="fade-up">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-themeSecondary/10 border border-themeSecondary/20 w-fit">
+          <i class="fa-solid fa-circle-question text-themeSecondary text-xs"></i>
+          <span class="font-outfit text-sm font-semibold tracking-wider text-themeSecondary uppercase">FAQ</span>
+        </div>
+        <h2 class="font-outfit font-extrabold text-3xl md:text-5xl text-white tracking-tight">
+          Frequently Asked Questions
+        </h2>
+      </div>
+
+      <!-- FAQ Items -->
+      <div class="flex flex-col gap-4" data-scroll-container>
+        
+        <div data-scroll-item class="bg-themeCard border border-themeBorder rounded-2xl overflow-hidden hover:border-themeSecondary transition-all duration-300 opacity-0 translate-y-12">
+          <button onclick="toggleFaq(1)" class="w-full flex items-center justify-between p-6 text-left">
+            <span class="font-outfit font-bold text-white pr-8">What industries does Stackly serve?</span>
+            <i id="faq-icon-1" class="fa-solid fa-plus text-themeSecondary transition-transform duration-300 flex-shrink-0"></i>
+          </button>
+          <div id="faq-answer-1" class="faq-answer px-6 pb-0">
+            <p class="text-sm text-themeTextMuted leading-relaxed pb-6">We serve a wide range of industries including e-commerce, healthcare, fintech, SaaS, education, logistics, and manufacturing. Our solutions are custom-tailored to meet the unique compliance, security, and scalability requirements of each sector.</p>
+          </div>
+        </div>
+
+        <div data-scroll-item class="bg-themeCard border border-themeBorder rounded-2xl overflow-hidden hover:border-themeSecondary transition-all duration-300 opacity-0 translate-y-12">
+          <button onclick="toggleFaq(2)" class="w-full flex items-center justify-between p-6 text-left">
+            <span class="font-outfit font-bold text-white pr-8">How long does a typical project take?</span>
+            <i id="faq-icon-2" class="fa-solid fa-plus text-themeSecondary transition-transform duration-300 flex-shrink-0"></i>
+          </button>
+          <div id="faq-answer-2" class="faq-answer px-6 pb-0">
+            <p class="text-sm text-themeTextMuted leading-relaxed pb-6">Project timelines vary based on scope and complexity. A standard cloud migration takes 8-12 weeks, while a full-stack platform build typically ranges from 12-20 weeks. We provide detailed project roadmaps during our discovery phase with milestone-based deliverables.</p>
+          </div>
+        </div>
+
+        <div data-scroll-item class="bg-themeCard border border-themeBorder rounded-2xl overflow-hidden hover:border-themeSecondary transition-all duration-300 opacity-0 translate-y-12">
+          <button onclick="toggleFaq(3)" class="w-full flex items-center justify-between p-6 text-left">
+            <span class="font-outfit font-bold text-white pr-8">Do you provide ongoing maintenance and support?</span>
+            <i id="faq-icon-3" class="fa-solid fa-plus text-themeSecondary transition-transform duration-300 flex-shrink-0"></i>
+          </button>
+          <div id="faq-answer-3" class="faq-answer px-6 pb-0">
+            <p class="text-sm text-themeTextMuted leading-relaxed pb-6">Absolutely. All our plans include 24/7 monitoring, automated alerts, and dedicated support channels. We offer SLAs ranging from 24-hour to 1-hour response times depending on your plan. Our NOC (Network Operations Center) proactively monitors and resolves issues before they impact your business.</p>
+          </div>
+        </div>
+
+        <div data-scroll-item class="bg-themeCard border border-themeBorder rounded-2xl overflow-hidden hover:border-themeSecondary transition-all duration-300 opacity-0 translate-y-12">
+          <button onclick="toggleFaq(4)" class="w-full flex items-center justify-between p-6 text-left">
+            <span class="font-outfit font-bold text-white pr-8">What security certifications does Stackly hold?</span>
+            <i id="faq-icon-4" class="fa-solid fa-plus text-themeSecondary transition-transform duration-300 flex-shrink-0"></i>
+          </button>
+          <div id="faq-answer-4" class="faq-answer px-6 pb-0">
+            <p class="text-sm text-themeTextMuted leading-relaxed pb-6">Stackly maintains SOC 2 Type II, ISO 27001, and HIPAA compliance certifications. Our security team conducts regular penetration testing, vulnerability assessments, and maintains a zero-trust security architecture across all client deployments.</p>
+          </div>
+        </div>
+
+        <div data-scroll-item class="bg-themeCard border border-themeBorder rounded-2xl overflow-hidden hover:border-themeSecondary transition-all duration-300 opacity-0 translate-y-12">
+          <button onclick="toggleFaq(5)" class="w-full flex items-center justify-between p-6 text-left">
+            <span class="font-outfit font-bold text-white pr-8">Can I scale my plan as my business grows?</span>
+            <i id="faq-icon-5" class="fa-solid fa-plus text-themeSecondary transition-transform duration-300 flex-shrink-0"></i>
+          </button>
+          <div id="faq-answer-5" class="faq-answer px-6 pb-0">
+            <p class="text-sm text-themeTextMuted leading-relaxed pb-6">Yes! Our infrastructure is designed for elastic scaling. You can upgrade your plan at any time, and our auto-scaling policies ensure your applications handle traffic spikes seamlessly. We'll work with you to right-size your infrastructure as your needs evolve.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- CONTACT US SECTION -->
+  <!-- ============================================= -->
+  <section id="contact-section" class="py-16 sm:py-24 border-t border-themeBorder bg-themePrimary/20 relative scroll-mt-28 overflow-x-clip">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full box-border grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start lg:items-center min-w-0">
+      
+      <!-- Contact Info -->
+      <div class="flex flex-col gap-6 text-left min-w-0 w-full" data-scroll="fade-up">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-themeSecondary/10 border border-themeSecondary/20 w-fit">
+          <i class="fa-solid fa-envelope text-themeSecondary text-xs"></i>
+          <span class="font-outfit text-sm font-semibold tracking-wider text-themeSecondary uppercase">Contact Us</span>
+        </div>
+        <h2 class="font-outfit font-extrabold text-2xl sm:text-3xl md:text-4xl text-themeText tracking-tight break-words">
+          Let's Start Your Tech Journey Together
+        </h2>
+        <p class="text-themeTextMuted leading-relaxed break-words">
+          Submit your queries below. Our automated node router will assign your inquiry to a specific technical consultant in real-time.
+        </p>
+
+        <div class="flex flex-col gap-4 mt-2">
+          <div class="flex items-center gap-4 group cursor-pointer">
+            <div class="w-12 h-12 shrink-0 rounded-xl bg-themeSecondary/10 flex items-center justify-center text-themeSecondary text-xl border border-themeSecondary/20 group-hover:border-themeSecondary transition-all duration-300">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+            <div class="min-w-0">
+              <h4 class="font-outfit font-bold text-themeText text-sm">Tech Support Mailbox</h4>
+              <p class="text-sm text-themeTextMuted break-all">support@stackly.com</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 group cursor-pointer">
+            <div class="w-12 h-12 shrink-0 rounded-xl bg-themeSecondary/10 flex items-center justify-center text-themeSecondary text-xl border border-themeSecondary/20 group-hover:border-themeSecondary transition-all duration-300">
+              <i class="fa-solid fa-phone"></i>
+            </div>
+            <div class="min-w-0">
+              <h4 class="font-outfit font-bold text-themeText text-sm">International Hotline</h4>
+              <p class="text-sm text-themeTextMuted">+1 (800) 555-TECH</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 group cursor-pointer">
+            <div class="w-12 h-12 shrink-0 rounded-xl bg-themeSecondary/10 flex items-center justify-center text-themeSecondary text-xl border border-themeSecondary/20 group-hover:border-themeSecondary transition-all duration-300">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div class="min-w-0">
+              <h4 class="font-outfit font-bold text-themeText text-sm">Global Headquarters</h4>
+              <p class="text-sm text-themeTextMuted">123 Innovation Drive, San Francisco, CA</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form Box -->
+      <div class="bg-themeCard border border-themeBorder p-5 sm:p-8 rounded-3xl shadow-xl hover:border-themeSecondary transition-colors duration-500 cursor-default min-w-0 w-full box-border" data-scroll="fade-up">
+        <form onsubmit="handleContactSubmit(event)" class="flex flex-col gap-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase text-themeTextMuted mb-2 tracking-wider">Your Name</label>
+              <input type="text" required class="w-full bg-themeBg border border-themeBorder focus:border-themeSecondary focus:ring-1 focus:ring-themeSecondary rounded-xl px-4 py-3 text-themeText outline-none transition-colors">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase text-themeTextMuted mb-2 tracking-wider">Email Address</label>
+              <input type="email" required class="w-full bg-themeBg border border-themeBorder focus:border-themeSecondary focus:ring-1 focus:ring-themeSecondary rounded-xl px-4 py-3 text-themeText outline-none transition-colors">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-themeTextMuted mb-2 tracking-wider">Subject Title</label>
+            <input type="text" required class="w-full bg-themeBg border border-themeBorder focus:border-themeSecondary focus:ring-1 focus:ring-themeSecondary rounded-xl px-4 py-3 text-themeText outline-none transition-colors">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-themeTextMuted mb-2 tracking-wider">Message</label>
+            <textarea rows="4" required class="w-full bg-themeBg border border-themeBorder focus:border-themeSecondary focus:ring-1 focus:ring-themeSecondary rounded-xl px-4 py-3 text-themeText outline-none transition-colors resize-none"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-themeSecondary hover:bg-themeAccent text-themePrimary hover:shadow-[0_0_20px_var(--theme-accent)] font-bold py-3.5 rounded-xl transition-all duration-300 transform active:scale-[0.98] shimmer-btn">
+            Transmit Message
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- FOOTER SECTION -->
+  <!-- ============================================= -->
+  <footer id="footer-section" class="py-16 border-t border-themeBorder bg-themePrimary/40 relative">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 text-left">
+      
+      <!-- Footer Column 1 -->
+      <div class="flex flex-col gap-4">
+        <a href="#hero-section" class="flex items-center group cursor-pointer">
+          <div class="brand-logo-card p-1.5 rounded-xl bg-themeCard border border-themeBorder group-hover:border-themeSecondary transition-colors duration-300 inline-flex">
+            <span class="brand-logo inline-flex items-center">
+              <img src="stacklylogo.webp" alt="Stackly Logo" class="brand-logo-img brand-logo-img--dark h-16 md:h-20 w-auto object-contain">
+              <img src="stacklylogo-light.webp" alt="Stackly Logo" class="brand-logo-img brand-logo-img--light h-16 md:h-20 w-auto object-contain">
+            </span>
+          </div>
+        </a>
+        <p class="text-sm text-themeTextMuted leading-relaxed">
+          Premium cloud integration, automated AI pipelines, and adaptive cyber infrastructure built to power digital enterprises.
+        </p>
+      </div>
+
+      <!-- Footer Column 2 -->
+      <div class="flex flex-col gap-4">
+        <h4 class="font-outfit font-bold text-white text-base">Quick Directory</h4>
+        <nav class="flex flex-col gap-2.5">
+          <a href="#hero-section" class="text-sm text-themeTextMuted hover:text-themeSecondary transition-colors">Home Base</a>
+          <a href="#about-section" class="text-sm text-themeTextMuted hover:text-themeSecondary transition-colors">Company Story</a>
+          <a href="#services-section" class="text-sm text-themeTextMuted hover:text-themeSecondary transition-colors">Core Architecture</a>
+          <a href="#portfolio-section" class="text-sm text-themeTextMuted hover:text-themeSecondary transition-colors">Case Studies</a>
+          <a href="#pricing-section" class="text-sm text-themeTextMuted hover:text-themeSecondary transition-colors">Pricing Plans</a>
+        </nav>
+      </div>
+
+      <!-- Footer Column 3 -->
+      <div class="flex flex-col gap-4">
+        <h4 class="font-outfit font-bold text-white text-base">Company Docs</h4>
+        <nav class="flex flex-col gap-2.5">
+          <a href="#blog-section" class="text-sm text-themeTextMuted hover:text-themeSecondary transition-colors">Articles & News</a>
+          <a href="#team-section" class="text-sm text-themeTextMuted hover:text-themeSecondary transition-colors">Our Team</a>
+          <a href="#faq-section" class="text-sm text-themeTextMuted hover:text-themeSecondary transition-colors">FAQ</a>
+          <a href="#" onclick="trigger404(event)" class="text-sm text-themeTextMuted hover:text-themeSecondary transition-colors">Privacy Protocols</a>
+          <a href="#" onclick="trigger404(event)" class="text-sm text-themeTextMuted hover:text-themeSecondary transition-colors">Terms of Operations</a>
+        </nav>
+      </div>
+
+      <!-- Footer Column 4 -->
+      <div class="flex flex-col gap-4">
+        <h4 class="font-outfit font-bold text-white text-base">Mainframe News</h4>
+        <p class="text-sm text-themeTextMuted">Subscribe to receive system alerts and architectural logs.</p>
+        <form onsubmit="event.preventDefault(); alert('Subscribed to Stackly Newsfeed.');" class="flex gap-2">
+          <input type="email" placeholder="terminal@web.com" required class="bg-themePrimary border border-themeBorder px-3 py-2 rounded-lg text-sm text-white outline-none focus:border-themeSecondary w-full">
+          <button type="submit" class="bg-themeSecondary hover:bg-themeAccent text-themePrimary px-3 py-2 rounded-lg font-bold transition-colors">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+        
+        <div class="flex gap-4 text-themeTextMuted text-xl mt-2">
+          <a href="#" onclick="trigger404(event)" class="hover:text-themeSecondary transition-colors duration-300" title="Facebook"><i class="fa-brands fa-facebook animate-bounce" style="animation-delay: 0.1s"></i></a>
+          <a href="#" onclick="trigger404(event)" class="hover:text-themeSecondary transition-colors duration-300" title="Twitter"><i class="fa-brands fa-twitter animate-bounce" style="animation-delay: 0.3s"></i></a>
+          <a href="#" onclick="trigger404(event)" class="hover:text-themeSecondary transition-colors duration-300" title="LinkedIn"><i class="fa-brands fa-linkedin animate-bounce" style="animation-delay: 0.5s"></i></a>
+          <a href="#" onclick="trigger404(event)" class="hover:text-themeSecondary transition-colors duration-300" title="Instagram"><i class="fa-brands fa-instagram animate-bounce" style="animation-delay: 0.7s"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Copyright -->
+    <div class="max-w-7xl mx-auto px-6 border-t border-themeBorder mt-12 pt-6 text-center text-xs text-themeTextMuted flex flex-col md:flex-row justify-between items-center gap-4">
+      <p>&copy; 2026 Stackly Inc. All telemetry parameters operational.</p>
+      <div class="flex gap-6">
+        <span class="hover:text-themeSecondary cursor-pointer" onclick="trigger404(event)">Node: node-eu-west</span>
+        <span class="hover:text-themeSecondary cursor-pointer" onclick="trigger404(event)">Status: SECURE</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Navigation Symbol -->
+  <button id="floating-hub-symbol" onclick="toggleThemeHubDrawer(true)" 
+          class="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-gradient-to-tr from-themeSecondary to-themeAccent text-themePrimary shadow-2xl flex items-center justify-center text-xl z-[40] animate-pulse-glow focus:outline-none transition-all duration-300 hover:scale-110 active:scale-95"
+          title="Open Theme & Navigation Center">
+    <i class="fa-solid fa-compass animate-spin-slow"></i>
+  </button>
+
+  <!-- Theme & Navigation Hub Drawer -->
+  <div id="theme-hub-drawer" class="fixed inset-y-0 right-0 w-full md:w-[450px] bg-themeBg/95 backdrop-blur-xl border-l border-themeBorder z-[90] shadow-2xl flex flex-col transform translate-x-full transition-transform duration-500 ease-out">
+    
+    <div class="p-6 border-b border-themeBorder flex items-center justify-between bg-themePrimary/30">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-themeAccent/20 flex items-center justify-center text-themeAccent text-lg">
+          <i class="fa-solid fa-compass"></i>
+        </div>
+        <div>
+          <h3 class="font-outfit font-extrabold text-white text-lg tracking-tight">CONTROL CENTER</h3>
+          <p class="text-xs text-themeTextMuted">Manage Themes & Quick Navigation</p>
+        </div>
+      </div>
+      <button onclick="toggleThemeHubDrawer(false)" class="text-themeTextMuted hover:text-themeSecondary text-2xl focus:outline-none">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-6 flex flex-col gap-8">
+      
+      <!-- Theme Palette -->
+      <div>
+        <h4 class="font-outfit font-bold text-white text-sm uppercase tracking-wider mb-4"><i class="fa-solid fa-palette text-themeSecondary mr-2"></i>Choose Accent Theme</h4>
+        <div class="grid grid-cols-2 gap-4">
+          <button onclick="applyPresetTheme('techvex')" class="flex items-center gap-3 bg-themeCard border border-themeBorder hover:border-themeSecondary p-3 rounded-xl transition-all duration-300 text-left">
+            <span class="w-6 h-6 rounded-full bg-gradient-to-tr from-[#00C897] to-[#FFC83B] border border-white/20"></span>
+            <div>
+              <span class="text-sm font-bold text-white block">Stackly Classic</span>
+              <span class="text-xs text-themeTextMuted">Classic Mint/Gold</span>
+            </div>
+          </button>
+          <button onclick="applyPresetTheme('cyberpunk')" class="flex items-center gap-3 bg-themeCard border border-themeBorder hover:border-themeSecondary p-3 rounded-xl transition-all duration-300 text-left">
+            <span class="w-6 h-6 rounded-full bg-gradient-to-tr from-[#FF007F] to-[#00F0FF] border border-white/20"></span>
+            <div>
+              <span class="text-sm font-bold text-white block">Cyberpunk</span>
+              <span class="text-xs text-themeTextMuted">Neon Magenta/Cyan</span>
+            </div>
+          </button>
+          <button onclick="applyPresetTheme('forest')" class="flex items-center gap-3 bg-themeCard border border-themeBorder hover:border-themeSecondary p-3 rounded-xl transition-all duration-300 text-left">
+            <span class="w-6 h-6 rounded-full bg-gradient-to-tr from-[#10B981] to-[#F59E0B] border border-white/20"></span>
+            <div>
+              <span class="text-sm font-bold text-white block">Forest</span>
+              <span class="text-xs text-themeTextMuted">Emerald/Amber</span>
+            </div>
+          </button>
+          <button onclick="applyPresetTheme('deepspace')" class="flex items-center gap-3 bg-themeCard border border-themeBorder hover:border-themeSecondary p-3 rounded-xl transition-all duration-300 text-left">
+            <span class="w-6 h-6 rounded-full bg-gradient-to-tr from-[#06B6D4] to-[#EC4899] border border-white/20"></span>
+            <div>
+              <span class="text-sm font-bold text-white block">Deep Space</span>
+              <span class="text-xs text-themeTextMuted">Cyan/Pink Glow</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dark/Light Toggle -->
+      <div class="border-t border-themeBorder pt-6">
+        <div class="flex items-center justify-between bg-themeCard border border-themeBorder p-4 rounded-xl">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-circle-half-stroke text-themeSecondary text-lg"></i>
+            <div>
+              <h4 class="font-outfit font-bold text-white text-sm">Light Mode Toggle</h4>
+              <p class="text-xs text-themeTextMuted">Enable bright glassmorphic background</p>
+            </div>
+          </div>
+          <button onclick="toggleLightDarkMode()" class="w-12 h-6 rounded-full bg-themeBorder p-1 flex items-center transition-colors duration-300 cursor-pointer relative" id="darkmode-toggle-pill">
+            <span class="w-4 h-4 rounded-full bg-themeSecondary transition-all duration-300 transform translate-x-0" id="darkmode-toggle-circle"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Navigator -->
+      <div class="border-t border-themeBorder pt-6">
+        <div class="flex flex-col gap-4">
+          <h4 class="font-outfit font-bold text-white text-sm uppercase tracking-wider"><i class="fa-solid fa-magnifying-glass text-themeSecondary mr-2"></i>Quick Search Navigator</h4>
+          <input type="text" id="navigator-search" oninput="filterNavigatorCards()" placeholder="Search sections..." class="w-full bg-themePrimary border border-themeBorder focus:border-themeSecondary px-4 py-3 text-sm text-white rounded-xl outline-none">
+        </div>
+      </div>
+
+      <!-- Site Map -->
+      <div class="flex flex-col gap-3 pb-8">
+        <h4 class="font-outfit font-bold text-white text-sm uppercase tracking-wider mb-2"><i class="fa-solid fa-list-check text-themeSecondary mr-2"></i>Site Directory Navigation</h4>
+        
+        <div class="flex flex-col gap-2" id="navigator-cards-container">
+          <button onclick="jumpToSection('hero-section')" class="navigator-card flex items-center justify-between bg-themeCard border border-themeBorder hover:border-themeSecondary p-3 rounded-xl transition-all duration-300 text-left">
+            <div class="flex items-center gap-3"><i class="fa-solid fa-rocket text-themeSecondary"></i><span class="text-sm font-semibold text-white">Hero Landing</span></div>
+            <i class="fa-solid fa-arrow-right-to-bracket text-xs text-themeTextMuted"></i>
+          </button>
+          <button onclick="jumpToSection('about-section')" class="navigator-card flex items-center justify-between bg-themeCard border border-themeBorder hover:border-themeSecondary p-3 rounded-xl transition-all duration-300 text-left">
+            <div class="flex items-center gap-3"><i class="fa-solid fa-address-card text-themeSecondary"></i><span class="text-sm font-semibold text-white">About Us</span></div>
+            <i class="fa-solid fa-arrow-right-to-bracket text-xs text-themeTextMuted"></i>
+          </button>
+          <button onclick="jumpToSection('services-section')" class="navigator-card flex items-center justify-between bg-themeCard border border-themeBorder hover:border-themeSecondary p-3 rounded-xl transition-all duration-300 text-left">
+            <div class="flex items-center gap-3"><i class="fa-solid fa-boxes-stacked text-themeSecondary"></i><span class="text-sm font-semibold text-white">Services</span></div>
+            <i class="fa-solid fa-arrow-right-to-bracket text-xs text-themeTextMuted"></i>
+          </button>
+          <button onclick="jumpToSection('portfolio-section')" class="navigator-card flex items-center justify-between bg-themeCard border border-themeBorder hover:border-themeSecondary p-3 rounded-xl transition-all duration-300 text-left">
+            <div class="flex items-center gap-3"><i class="fa-solid fa-briefcase text-themeSecondary"></i><span class="text-sm font-semibold text-white">Portfolio</span></div>
+            <i class="fa-solid fa-arrow-right-to-bracket text-xs text-themeTextMuted"></i>
+          </button>
+          <button onclick="jumpToSection('testimonials-section')" class="navigator-card flex items-center justify-between bg-themeCard border border-themeBorder hover:border-themeSecondary p-3 rounded-xl transition-all duration-300 text-left">
+            <div class="flex items-center gap-3"><i class="fa-solid fa-star text-themeSecondary"></i><span class="text-sm font-semibold text-white">Testimonials</span></div>
+            <i class="fa-solid fa-arrow-right-to-bracket text-xs text-themeTextMuted"></i>
+          </button>
+          <button onclick="jumpToSection('pricing-section')" class="navigator-card flex items-center justify-between bg-themeCard border border-themeBorder hover:border-themeSecondary p-3 rounded-xl transition-all duration-300 text-left">
+            <div class="flex items-center gap-3"><i class="fa-solid fa-tags text-themeSecondary"></i><span class="text-sm font-semibold text-white">Pricing</span></div>
+            <i class="fa-solid fa-arrow-right-to-bracket text-xs text-themeTextMuted"></i>
+          </button>
+          <button onclick="jumpToSection('team-section')" class="navigator-card flex items-center justify-between bg-themeCard border border-themeBorder hover:border-themeSecondary p-3 rounded-xl transition-all duration-300 text-left">
+            <div class="flex items-center gap-3"><i class="fa-solid fa-people-group text-themeSecondary"></i><span class="text-sm font-semibold text-white">Team</span></div>
+            <i class="fa-solid fa-arrow-right-to-bracket text-xs text-themeTextMuted"></i>
+          </button>
+          <button onclick="jumpToSection('blog-section')" class="navigator-card flex items-center justify-between bg-themeCard border border-themeBorder hover:border-themeSecondary p-3 rounded-xl transition-all duration-300 text-left">
+            <div class="flex items-center gap-3"><i class="fa-solid fa-newspaper text-themeSecondary"></i><span class="text-sm font-semibold text-white">Blog</span></div>
+            <i class="fa-solid fa-arrow-right-to-bracket text-xs text-themeTextMuted"></i>
+          </button>
+          <button onclick="jumpToSection('faq-section')" class="navigator-card flex items-center justify-between bg-themeCard border border-themeBorder hover:border-themeSecondary p-3 rounded-xl transition-all duration-300 text-left">
+            <div class="flex items-center gap-3"><i class="fa-solid fa-circle-question text-themeSecondary"></i><span class="text-sm font-semibold text-white">FAQ</span></div>
+            <i class="fa-solid fa-arrow-right-to-bracket text-xs text-themeTextMuted"></i>
+          </button>
+          <button onclick="jumpToSection('contact-section')" class="navigator-card flex items-center justify-between bg-themeCard border border-themeBorder hover:border-themeSecondary p-3 rounded-xl transition-all duration-300 text-left">
+            <div class="flex items-center gap-3"><i class="fa-solid fa-envelope-open-text text-themeSecondary"></i><span class="text-sm font-semibold text-white">Contact</span></div>
+            <i class="fa-solid fa-arrow-right-to-bracket text-xs text-themeTextMuted"></i>
+          </button>
+          <button onclick="toggleThemeHubDrawer(false); trigger404(event);" class="navigator-card flex items-center justify-between bg-themeCard border border-themeBorder hover:border-themeSecondary p-3 rounded-xl transition-all duration-300 text-left">
+            <div class="flex items-center gap-3"><i class="fa-solid fa-triangle-exclamation text-[#EF4444]"></i><span class="text-sm font-semibold text-white">Launch 404 Sandbox</span></div>
+            <i class="fa-solid fa-arrow-right-to-bracket text-xs text-themeTextMuted"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Fullscreen 404 Error Overlay -->
+  <div id="error-404-container" class="fixed inset-0 bg-[#060A13] z-[100] crt hidden flex-col justify-center items-center p-0 text-center select-none overflow-hidden">
+    <div class="absolute inset-0 bg-repeat bg-center opacity-5 pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'1\' fill=\'%23fff\'/%3E%3C/svg%3E');"></div>
+    <canvas id="packet-rain-canvas" class="absolute inset-0 w-full h-full opacity-20 pointer-events-none"></canvas>
+    <div class="relative z-10 max-w-lg mx-auto flex flex-col items-center gap-6 animate-glitch">
+      <div class="w-20 h-20 rounded-full border-2 border-[#FF007F] flex items-center justify-center text-[#FF007F] text-4xl shadow-[0_0_20px_rgba(255,0,127,0.4)] animate-pulse">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <div>
+        <h1 class="font-outfit font-extrabold text-5xl md:text-6xl text-white tracking-widest text-[#FF007F] drop-shadow-[0_0_10px_rgba(255,0,127,0.5)]">404</h1>
+        <p class="font-outfit font-bold text-lg tracking-wider text-white uppercase mt-2">SYSTEM LINK FAULT / CONNECTION LOSS</p>
+      </div>
+      <div class="w-full bg-black/80 border border-[#00F0FF]/30 p-4 rounded-xl text-center font-mono text-xs text-[#00F0FF] overflow-hidden relative shadow-inner">
+        <div class="absolute top-2 right-4 text-[10px] text-[#00F0FF]/40">SECURE SHELL</div>
+        <p class="mb-1 text-white/50">> connecting to secure node stackly.com...</p>
+        <p class="mb-1 text-white/50">> resolving address 127.0.0.1...</p>
+        <p class="mb-1 text-[#EF4444]">> [PING_TIMEOUT_EXCEEDED] link terminated</p>
+        <p class="mb-1 text-[#FFC83B]">> routing fallback packets: redirect failed</p>
+        <p class="mb-3 text-[#FF007F]">> Error: Node not registered in directory.</p>
+        <p class="animate-pulse">> _</p>
+      </div>
+      <button onclick="dismiss404()" class="px-8 py-3.5 bg-gradient-to-r from-[#FF007F] to-[#00F0FF] hover:from-[#00F0FF] hover:to-[#FF007F] text-black font-extrabold tracking-wider rounded-xl transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,240,255,0.4)] transform active:scale-[0.98]">
+        RE-ESTABLISH LINK
+      </button>
+      <p class="text-xs text-themeTextMuted">All social icons and external directory paths map here for safety protocols.</p>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="login-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[999] hidden flex items-center justify-center p-4">
+    <div class="bg-themeBg border border-themeBorder w-full max-w-md rounded-3xl p-8 relative shadow-2xl flex flex-col gap-6">
+      <button onclick="toggleLoginModal(false)" class="absolute top-6 right-6 text-themeTextMuted hover:text-themeSecondary text-xl focus:outline-none">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="text-center">
+        <div class="flex items-center justify-center mb-4">
+          <span class="brand-logo inline-flex items-center">
+            <img src="stacklylogo.webp" alt="Stackly Logo" class="brand-logo-img brand-logo-img--dark h-16 w-auto object-contain">
+            <img src="stacklylogo-light.webp" alt="Stackly Logo" class="brand-logo-img brand-logo-img--light h-16 w-auto object-contain">
+          </span>
+        </div>
+        <h3 id="auth-title" class="font-outfit font-bold text-lg text-white">Login to your Mainframe</h3>
+        <p id="auth-subtitle" class="text-xs text-themeTextMuted mt-1">Access cloud telemetry, server logs, and automation metrics.</p>
+      </div>
+      <div class="flex p-1 bg-themePrimary border border-themeBorder rounded-xl relative">
+        <div id="auth-tab-bg" class="absolute top-1 left-1 bottom-1 w-[calc(50%-0.25rem)] bg-themeSecondary/20 rounded-lg transition-all duration-300"></div>
+        <button type="button" onclick="switchAuthMode('login')" id="tab-login" class="flex-1 py-2 text-sm font-bold text-themeSecondary relative z-10 transition-colors duration-300">Login</button>
+        <button type="button" onclick="switchAuthMode('signup')" id="tab-signup" class="flex-1 py-2 text-sm font-bold text-themeTextMuted hover:text-white relative z-10 transition-colors duration-300">Sign Up</button>
+      </div>
+      <form onsubmit="handleLoginSubmit(event)" class="flex flex-col gap-4">
+        <div id="name-field" class="hidden">
+          <label class="block text-xs font-semibold uppercase text-themeTextMuted mb-2 tracking-wider">Full Name</label>
+          <input type="text" placeholder="John Doe" class="w-full bg-themePrimary border border-themeBorder focus:border-themeSecondary focus:ring-1 focus:ring-themeSecondary rounded-xl px-4 py-3 text-white text-sm outline-none transition-colors">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-themeTextMuted mb-2 tracking-wider">Access Token / Email</label>
+          <input type="email" required placeholder="admin@stackly.com" class="w-full bg-themePrimary border border-themeBorder focus:border-themeSecondary focus:ring-1 focus:ring-themeSecondary rounded-xl px-4 py-3 text-white text-sm outline-none transition-colors">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-themeTextMuted mb-2 tracking-wider">Select Your Role</label>
+          <div class="relative">
+            <select required class="w-full bg-themePrimary border border-themeBorder focus:border-themeSecondary focus:ring-1 focus:ring-themeSecondary rounded-xl px-4 py-3 text-white text-sm outline-none transition-colors appearance-none cursor-pointer">
+              <option value="" disabled selected>Choose a role...</option>
+              <option value="admin" class="bg-themePrimary text-white">Administrator</option>
+              <option value="user" class="bg-themePrimary text-white">Standard User</option>
+            </select>
+            <div class="absolute inset-y-0 right-4 flex items-center pointer-events-none text-themeTextMuted">
+              <i class="fa-solid fa-chevron-down text-xs"></i>
+            </div>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-themeTextMuted mb-2 tracking-wider">Secret Key / Password</label>
+          <input type="password" required placeholder="••••••••••••" class="w-full bg-themePrimary border border-themeBorder focus:border-themeSecondary focus:ring-1 focus:ring-themeSecondary rounded-xl px-4 py-3 text-white text-sm outline-none transition-colors">
+        </div>
+        <div class="flex items-center justify-between text-xs text-themeTextMuted mt-1" id="login-extras">
+          <label class="flex items-center gap-2 cursor-pointer font-medium">
+            <input type="checkbox" class="accent-themeSecondary"> Remember access token
+          </label>
+          <a href="#" onclick="trigger404(event); toggleLoginModal(false);" class="hover:text-themeSecondary">Forgot secret key?</a>
+        </div>
+        <button type="submit" id="auth-submit-btn" class="w-full bg-themeSecondary hover:bg-themeAccent text-themePrimary font-bold py-3.5 rounded-xl transition-all duration-300 mt-2 shimmer-btn">
+          Decrypt & Log In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- JavaScript Logic -->
+  <script>
+    // ====================================================
+    // 1. Page Loader & Entrance Animations
+    // ====================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initSavedThemeMode();
+      const loader = document.getElementById('loader');
+      setTimeout(() => {
+        loader.style.opacity = '0';
+        loader.style.pointerEvents = 'none';
+        triggerHeroEntrance();
+      }, 700);
+      
+      init3DTilt();
+      initScrollAnimations();
+      initCounterAnimations();
+    });
+
+    // ====================================================
+    // 2. Hero Text & Layout Entrance Sequence
+    // ====================================================
+    function triggerHeroEntrance() {
+      const titleEl = document.getElementById('hero-title');
+      const text = titleEl.innerText;
+      titleEl.innerHTML = '';
+      
+      const words = text.split(' ');
+      words.forEach((word, idx) => {
+        const span = document.createElement('span');
+        if (word.toLowerCase() === 'tech' || word.toLowerCase() === 'presence') {
+          span.className = 'relative inline-block text-themeSecondary transition-all duration-[600ms] ease-out transform translate-y-4 opacity-0';
+          span.innerHTML = word + '&nbsp;';
+        } else {
+          span.className = 'transition-all duration-[600ms] ease-out transform translate-y-4 opacity-0 inline-block';
+          span.innerHTML = word + '&nbsp;';
+        }
+        titleEl.appendChild(span);
+        setTimeout(() => {
+          span.classList.remove('translate-y-4', 'opacity-0');
+        }, idx * 60 + 100);
+      });
+
+      setTimeout(() => {
+        document.getElementById('hero-badge').classList.remove('scale-95', 'opacity-0');
+      }, 50);
+      setTimeout(() => {
+        document.getElementById('hero-desc').classList.remove('translate-y-8', 'opacity-0');
+      }, 400);
+      setTimeout(() => {
+        const desc2 = document.getElementById('hero-desc-secondary');
+        if (desc2) desc2.classList.remove('translate-y-8', 'opacity-0');
+      }, 500);
+      setTimeout(() => {
+        document.getElementById('hero-ctas').classList.remove('translate-y-8', 'opacity-0');
+      }, 600);
+      setTimeout(() => {
+        const features = document.getElementById('hero-features');
+        if (features) features.classList.remove('translate-y-8', 'opacity-0');
+      }, 700);
+      setTimeout(() => {
+        const trust = document.getElementById('hero-trust');
+        if (trust) trust.classList.remove('translate-y-8', 'opacity-0');
+      }, 750);
+      setTimeout(() => {
+        document.getElementById('hero-stats').classList.remove('translate-y-8', 'opacity-0');
+      }, 800);
+      setTimeout(() => {
+        document.getElementById('hero-right-container').classList.remove('scale-95', 'opacity-0');
+      }, 900);
+
+      initHeroButtonRipples();
+    }
+
+    function initHeroButtonRipples() {
+      document.querySelectorAll('#hero-section .hero-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          const rect = btn.getBoundingClientRect();
+          const ripple = document.createElement('span');
+          ripple.className = 'hero-btn-ripple';
+          const size = Math.max(rect.width, rect.height);
+          ripple.style.width = ripple.style.height = size + 'px';
+          ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+          ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+          btn.appendChild(ripple);
+          setTimeout(() => ripple.remove(), 650);
+        });
+      });
+    }
+
+    // ====================================================
+    // 3. Audio Effects (Disabled)
+    // ====================================================
+    function playSoundEffect(type) { return; }
+
+    // ====================================================
+    // 4. 3D Card Hover-Tilt Effect
+    // ====================================================
+    function init3DTilt() {
+      const cards = document.querySelectorAll('[data-tilt]');
+      cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const xc = rect.width / 2;
+          const yc = rect.height / 2;
+          const maxRot = 12;
+          const tiltX = -((y - yc) / yc) * maxRot;
+          const tiltY = ((x - xc) / xc) * maxRot;
+          card.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale3d(1.02, 1.02, 1.02)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+        });
+      });
+    }
+
+    // ====================================================
+    // 5. Counter Animations
+    // ====================================================
+    function initCounterAnimations() {
+      const counters = document.querySelectorAll('.counter-value');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const target = parseInt(el.getAttribute('data-target'));
+            const suffix = target >= 100 ? '+' : '+';
+            const duration = 2000;
+            const startTime = performance.now();
+            
+            function update(currentTime) {
+              const elapsed = currentTime - startTime;
+              const progress = Math.min(elapsed / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              const current = Math.floor(eased * target);
+              el.textContent = current.toLocaleString() + suffix;
+              if (progress < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+            observer.unobserve(el);
+          }
+        });
+      }, { threshold: 0.5 });
+      counters.forEach(c => observer.observe(c));
+    }
+
+    // ====================================================
+    // 6. Theme Preset Configurations
+    // ====================================================
+    const themePresets = {
+      techvex: {
+        '--theme-primary': '#0A2540',
+        '--theme-secondary': '#00C897',
+        '--theme-accent': '#FFC83B',
+        '--theme-bg': '#0B0F19',
+        '--theme-card': 'rgba(255,255,255,0.03)',
+        '--theme-text': '#E6EDF3',
+        '--theme-text-muted': '#8B949E',
+        '--theme-border': 'rgba(255,255,255,0.08)',
+        '--theme-hover': 'rgba(255,255,255,0.05)'
+      },
+      cyberpunk: {
+        '--theme-primary': '#1A0B2E',
+        '--theme-secondary': '#FF007F',
+        '--theme-accent': '#00F0FF',
+        '--theme-bg': '#0A0516',
+        '--theme-card': 'rgba(255,255,255,0.04)',
+        '--theme-text': '#F5F3F7',
+        '--theme-text-muted': '#A39AA8',
+        '--theme-border': 'rgba(255,255,255,0.1)',
+        '--theme-hover': 'rgba(255,255,255,0.06)'
+      },
+      forest: {
+        '--theme-primary': '#061F17',
+        '--theme-secondary': '#10B981',
+        '--theme-accent': '#F59E0B',
+        '--theme-bg': '#020E0A',
+        '--theme-card': 'rgba(255,255,255,0.03)',
+        '--theme-text': '#E2F0EC',
+        '--theme-text-muted': '#728C84',
+        '--theme-border': 'rgba(255,255,255,0.07)',
+        '--theme-hover': 'rgba(255,255,255,0.04)'
+      },
+      deepspace: {
+        '--theme-primary': '#081E26',
+        '--theme-secondary': '#06B6D4',
+        '--theme-accent': '#EC4899',
+        '--theme-bg': '#020A0D',
+        '--theme-card': 'rgba(255,255,255,0.03)',
+        '--theme-text': '#E1EDF0',
+        '--theme-text-muted': '#6B878F',
+        '--theme-border': 'rgba(255,255,255,0.07)',
+        '--theme-hover': 'rgba(255,255,255,0.04)'
+      }
+    };
+
+    function applyPresetTheme(presetKey) {
+      const preset = themePresets[presetKey];
+      if (!preset) return;
+      const root = document.documentElement;
+      Object.keys(preset).forEach(variable => {
+        root.style.setProperty(variable, preset[variable]);
+      });
+      if (root.classList.contains('light')) {
+        root.classList.remove('light');
+        updateLightModeToggleUI(false);
+      }
+    }
+
+    function toggleLightDarkMode() {
+      const root = document.documentElement;
+      const isCurrentlyLight = root.classList.contains('light');
+      if (isCurrentlyLight) {
+        root.classList.remove('light');
+        updateLightModeToggleUI(false);
+        try { localStorage.setItem('stackly-theme-mode', 'dark'); } catch (e) {}
+      } else {
+        root.classList.add('light');
+        updateLightModeToggleUI(true);
+        try { localStorage.setItem('stackly-theme-mode', 'light'); } catch (e) {}
+      }
+    }
+
+    function initSavedThemeMode() {
+      try {
+        if (localStorage.getItem('stackly-theme-mode') === 'light') {
+          document.documentElement.classList.add('light');
+          updateLightModeToggleUI(true);
+        }
+      } catch (e) {}
+    }
+
+    function updateLightModeToggleUI(isLight) {
+      const pill = document.getElementById('darkmode-toggle-pill');
+      const circle = document.getElementById('darkmode-toggle-circle');
+      if (isLight) {
+        pill.classList.remove('bg-themeBorder');
+        pill.classList.add('bg-themeSecondary');
+        circle.classList.remove('translate-x-0');
+        circle.classList.add('translate-x-6');
+        circle.style.backgroundColor = '#FFFFFF';
+      } else {
+        pill.classList.add('bg-themeBorder');
+        pill.classList.remove('bg-themeSecondary');
+        circle.classList.add('translate-x-0');
+        circle.classList.remove('translate-x-6');
+        circle.style.backgroundColor = 'var(--theme-secondary)';
+      }
+    }
+
+    // ====================================================
+    // 7. Navigation Hub & Site Maps
+    // ====================================================
+    function toggleThemeHubDrawer(open) {
+      const drawer = document.getElementById('theme-hub-drawer');
+      if (open) {
+        drawer.classList.remove('translate-x-full');
+      } else {
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function jumpToSection(sectionId) {
+      toggleThemeHubDrawer(false);
+      const section = document.getElementById(sectionId);
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        section.classList.add('section-focus-glow');
+        setTimeout(() => {
+          section.classList.remove('section-focus-glow');
+        }, 2200);
+      }
+    }
+
+    function filterNavigatorCards() {
+      const query = document.getElementById('navigator-search').value.toLowerCase();
+      const cards = document.querySelectorAll('.navigator-card');
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        if (text.includes(query)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // ====================================================
+    // 8. Mobile Drawer Navigation
+    // ====================================================
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenuClose = document.getElementById('mobile-menu-close');
+    const mobileNav = document.getElementById('mobile-nav');
+    const mobileNavBackdrop = document.getElementById('mobile-nav-backdrop');
+    const mobileNavLogin = document.getElementById('mobile-nav-login');
+    let mobileMenuOpen = false;
+
+    function openMobileMenu() {
+      mobileMenuOpen = true;
+      mobileNav.classList.remove('translate-x-full');
+      mobileNav.setAttribute('aria-hidden', 'false');
+      mobileNavBackdrop.classList.remove('opacity-0', 'pointer-events-none');
+      mobileNavBackdrop.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('overflow-hidden', 'mobile-menu-open');
+      mobileMenuBtn.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeMobileMenu() {
+      mobileMenuOpen = false;
+      mobileNav.classList.add('translate-x-full');
+      mobileNav.setAttribute('aria-hidden', 'true');
+      mobileNavBackdrop.classList.add('opacity-0', 'pointer-events-none');
+      mobileNavBackdrop.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('overflow-hidden', 'mobile-menu-open');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleMobileMenu() {
+      if (mobileMenuOpen) closeMobileMenu();
+      else openMobileMenu();
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    mobileMenuClose.addEventListener('click', closeMobileMenu);
+    mobileNavBackdrop.addEventListener('click', closeMobileMenu);
+
+    if (mobileNavLogin) {
+      mobileNavLogin.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeMobileMenu();
+        toggleLoginModal(true);
+      });
+    }
+
+    document.querySelectorAll('#mobile-nav .mobile-nav-link').forEach(link => {
+      if (link.id === 'mobile-nav-login') return;
+      link.addEventListener('click', () => {
+        closeMobileMenu();
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 1024 && mobileMenuOpen) closeMobileMenu();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenuOpen) closeMobileMenu();
+    });
+
+    // Header logo — full page refresh
+    const headerLogoLink = document.getElementById('header-logo-link');
+    if (headerLogoLink) {
+      headerLogoLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (typeof closeMobileMenu === 'function' && mobileMenuOpen) closeMobileMenu();
+        window.location.reload();
+      });
+    }
+
+    // ====================================================
+    // 9. Accordions (Why Choose Us)
+    // ====================================================
+    function toggleChooseDesc(idx) {
+      for (let i = 1; i <= 3; i++) {
+        const desc = document.getElementById(`choose-desc-${i}`);
+        const chevron = document.getElementById(`choose-chevron-${i}`);
+        if (i === idx) {
+          if (desc.classList.contains('hidden')) {
+            desc.classList.remove('hidden');
+            chevron.classList.add('rotate-180');
+          } else {
+            desc.classList.add('hidden');
+            chevron.classList.remove('rotate-180');
+          }
+        } else {
+          desc.classList.add('hidden');
+          chevron.classList.remove('rotate-180');
+        }
+      }
+    }
+
+    // ====================================================
+    // 10. FAQ Accordion
+    // ====================================================
+    function toggleFaq(idx) {
+      for (let i = 1; i <= 5; i++) {
+        const answer = document.getElementById(`faq-answer-${i}`);
+        const icon = document.getElementById(`faq-icon-${i}`);
+        if (i === idx) {
+          if (answer.classList.contains('open')) {
+            answer.classList.remove('open');
+            icon.classList.remove('rotate-45');
+          } else {
+            answer.classList.add('open');
+            icon.classList.add('rotate-45');
+          }
+        } else {
+          answer.classList.remove('open');
+          icon.classList.remove('rotate-45');
+        }
+      }
+    }
+
+    // ====================================================
+    // 11. Pricing Toggle (Monthly/Annual)
+    // ====================================================
+    let isAnnual = false;
+    function togglePricingPeriod() {
+      isAnnual = !isAnnual;
+      const pill = document.getElementById('pricing-toggle-pill');
+      const circle = document.getElementById('pricing-toggle-circle');
+      const amounts = document.querySelectorAll('.pricing-amount');
+      const periods = document.querySelectorAll('.pricing-period');
+
+      if (isAnnual) {
+        circle.classList.remove('translate-x-0');
+        circle.classList.add('translate-x-7');
+        pill.classList.remove('bg-themeBorder');
+        pill.classList.add('bg-themeSecondary');
+      } else {
+        circle.classList.add('translate-x-0');
+        circle.classList.remove('translate-x-7');
+        pill.classList.add('bg-themeBorder');
+        pill.classList.remove('bg-themeSecondary');
+      }
+
+      amounts.forEach(el => {
+        const monthly = el.getAttribute('data-monthly');
+        const annual = el.getAttribute('data-annual');
+        if (monthly && annual) {
+          const value = isAnnual ? annual : monthly;
+          el.textContent = '$' + parseInt(value).toLocaleString();
+        }
+      });
+
+      periods.forEach(el => {
+        el.textContent = isAnnual ? '/month (billed annually)' : '/month';
+      });
+    }
+
+    // ====================================================
+    // 12. Interactive Modal Triggers
+    // ====================================================
+    let currentAuthMode = 'login';
+    function switchAuthMode(mode) {
+      currentAuthMode = mode;
+      const title = document.getElementById('auth-title');
+      const subtitle = document.getElementById('auth-subtitle');
+      const nameField = document.getElementById('name-field');
+      const loginExtras = document.getElementById('login-extras');
+      const submitBtn = document.getElementById('auth-submit-btn');
+      const tabBg = document.getElementById('auth-tab-bg');
+      const tabLogin = document.getElementById('tab-login');
+      const tabSignup = document.getElementById('tab-signup');
+      
+      if (mode === 'signup') {
+        title.innerText = "Register New Node";
+        subtitle.innerText = "Create a new access token to join the Stackly network.";
+        nameField.classList.remove('hidden');
+        nameField.querySelector('input').setAttribute('required', 'true');
+        loginExtras.classList.add('hidden');
+        submitBtn.innerText = "Encrypt & Register";
+        tabBg.classList.remove('left-1');
+        tabBg.classList.add('left-[50%]');
+        tabLogin.classList.remove('text-themeSecondary');
+        tabLogin.classList.add('text-themeTextMuted');
+        tabSignup.classList.remove('text-themeTextMuted');
+        tabSignup.classList.add('text-themeSecondary');
+      } else {
+        title.innerText = "Login to your Mainframe";
+        subtitle.innerText = "Access cloud telemetry, server logs, and automation metrics.";
+        nameField.classList.add('hidden');
+        nameField.querySelector('input').removeAttribute('required');
+        loginExtras.classList.remove('hidden');
+        submitBtn.innerText = "Decrypt & Log In";
+        tabBg.classList.remove('left-[50%]');
+        tabBg.classList.add('left-1');
+        tabLogin.classList.add('text-themeSecondary');
+        tabLogin.classList.remove('text-themeTextMuted');
+        tabSignup.classList.add('text-themeTextMuted');
+        tabSignup.classList.remove('text-themeSecondary');
+      }
+    }
+
+    function toggleLoginModal(show) {
+      const modal = document.getElementById('login-modal');
+      if (show) {
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function handleLoginSubmit(event) {
+      event.preventDefault();
+      if (currentAuthMode === 'login') {
+        alert("Credentials authenticated. Decrypting telemetry dashboard console.");
+      } else {
+        alert("Node registered successfully. Establishing secure connection.");
+      }
+      toggleLoginModal(false);
+    }
+
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      alert("Message transmitted successfully. Re-routing response logs.");
+      event.target.reset();
+    }
+
+    // ====================================================
+    // 13. 404 Glitch Screen & Matrix Rain
+    // ====================================================
+    let canvasAnimationId = null;
+    
+    function trigger404(event) {
+      if (event) event.preventDefault();
+      const container = document.getElementById('error-404-container');
+      container.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      startPacketRainAnimation();
+    }
+    
+    function dismiss404() {
+      const container = document.getElementById('error-404-container');
+      container.classList.add('hidden');
+      document.body.style.overflow = 'auto';
+      if (canvasAnimationId) cancelAnimationFrame(canvasAnimationId);
+    }
+    
+    function startPacketRainAnimation() {
+      const canvas = document.getElementById('packet-rain-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+      const charList = "10101100010101111001001";
+      const font_size = 12;
+      const columns = Math.floor(width / font_size);
+      const drops = Array(columns).fill(1);
+      
+      function draw() {
+        ctx.fillStyle = 'rgba(6, 10, 19, 0.06)';
+        ctx.fillRect(0, 0, width, height);
+        ctx.fillStyle = '#00F0FF';
+        ctx.font = font_size + 'px monospace';
+        for (let i = 0; i < drops.length; i++) {
+          const text = charList[Math.floor(Math.random() * charList.length)];
+          ctx.fillText(text, i * font_size, drops[i] * font_size);
+          if (drops[i] * font_size > height && Math.random() > 0.975) drops[i] = 0;
+          drops[i]++;
+        }
+        canvasAnimationId = requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // ====================================================
+    // 14. Staggered Scroll Animations (Intersection Observer)
+    // ====================================================
+    function isMobileViewport() {
+      return window.innerWidth < 1024;
+    }
+
+    function revealScrollElement(el) {
+      el.classList.remove('opacity-0', 'translate-y-12', 'translate-y-8', 'translate-x-8', '-translate-x-8', 'scale-95');
+      el.classList.add('translate-x-0', 'translate-y-0', 'opacity-100');
+    }
+
+    function initScrollAnimations() {
+      const elements = document.querySelectorAll('[data-scroll]');
+      const containers = document.querySelectorAll('[data-scroll-container]');
+      const mobile = isMobileViewport();
+      const observerOptions = mobile
+        ? { threshold: 0.05, rootMargin: '0px 0px 0px 0px' }
+        : { threshold: 0.12, rootMargin: '0px 0px -40px 0px' };
+
+      const containerObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const container = entry.target;
+            const items = container.querySelectorAll('[data-scroll-item]');
+            items.forEach((item, idx) => {
+              setTimeout(() => revealScrollElement(item), idx * (mobile ? 60 : 120));
+            });
+            containerObserver.unobserve(container);
+          }
+        });
+      }, { threshold: mobile ? 0.05 : 0.1 });
+
+      containers.forEach(container => containerObserver.observe(container));
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            revealScrollElement(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      elements.forEach(el => {
+        el.classList.add('transition-all', 'duration-[800ms]', 'ease-out', 'opacity-0');
+        const animationType = el.getAttribute('data-scroll');
+        if (mobile || animationType === 'fade-up') {
+          el.classList.add('translate-y-6');
+        } else if (animationType === 'fade-left') {
+          el.classList.add('translate-x-8');
+        } else if (animationType === 'fade-right') {
+          el.classList.add('-translate-x-8');
+        } else {
+          el.classList.add('translate-y-6');
+        }
+        observer.observe(el);
+      });
+
+      if (mobile) {
+        setTimeout(() => {
+          document.querySelectorAll('[data-scroll], [data-scroll-item]').forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+              revealScrollElement(el);
+            }
+          });
+        }, 400);
+      }
+
+      window.addEventListener('resize', () => {
+        if (isMobileViewport()) {
+          document.querySelectorAll('[data-scroll], [data-scroll-item]').forEach(revealScrollElement);
+        }
+      }, { passive: true });
+
+      // About section staggered image grid
+      const aboutContainer = document.getElementById('about-grid-container');
+      const aboutObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            for (let i = 1; i <= 4; i++) {
+              const img = document.getElementById(`about-img-${i}`);
+              setTimeout(() => {
+                img.classList.remove('opacity-0', 'translate-y-12');
+              }, (i - 1) * 150);
+            }
+            aboutObserver.unobserve(aboutContainer);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      if (aboutContainer) aboutObserver.observe(aboutContainer);
+    }
+  </script>
+
+</body>
+</html>
